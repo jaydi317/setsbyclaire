@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
 </header>
 
 <main class="wrap">
-  <section><h2>1. Your website<small>Tap a title to try it for real.</small></h2><div class="grid four" id="g-site"></div></section>
+  <section><h2>1. Your website<small>Same amazing page, three looks. Open each one and design some nails!</small></h2><div class="grid" id="g-site"></div></section>
   <section><h2>2. Your logo<small>Two AIs made these: Codex and Gemini.</small></h2><div class="grid four" id="g-logo"></div></section>
   <section><h2>3. Cartoon you<small>Which style looks most like you?</small></h2><div class="grid four" id="g-toon"></div></section>
   <section><h2>4. Cartoon you: outfits<small>Gemini made you six outfits. Heart the ones you like.</small></h2><div class="grid" id="g-outfit"></div></section>
@@ -120,10 +120,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
 <div class="bar"><span id="count">0 picked</span><button type="button" id="send">Send my picks to Jimmy</button></div>
 
 <script>
-const SITE=[["d","The new one","Design your own nails on a hand, dress up cartoon you, the movie storyboard.","../shots/d-phone.png"],
- ["c","Link in bio","Like an Instagram link page. Polaroids of your sets.","../shots/c-phone.png"],
- ["b","Build your set","Pick type, length and art; the price updates.","../shots/b-phone.png"],
- ["a","The press-on card","Big bold red. Your nails on a press-on card.","../shots/a-phone.png"]];
+const SITE=[["d/","Bubblegum","Pink and playful. The hand paints itself, then you design your own.","../shots/look-bubblegum.png"],
+ ["d/?look=cherry","Cherry Pop","Red gingham and a retro font, like a cherry soda shop. Matches the cherry logo.","../shots/look-cherry.png"],
+ ["d/?look=lilac","Lilac Dream","Soft purple and mint with a fancy font. A little more grown-up.","../shots/look-lilac.png"]];
 const LOGO=[["codex-03-handwritten-sticker","Cherry sticker (Codex)"],["codex-02-press-on-card-badge","Cherry press-on card (Codex)"],["codex-01-cherry-nail-dot","Chunky cherry, nail dot (Codex)"],
  ["codex-04-modern-french-tip","Modern French tip (Codex)"],["03-logo-chrome-cherry-sticker","Cherry sticker (Gemini)"],["01-logo-almond-tip-dot","Nail-tip dot (Gemini)"],
  ["02-logo-presson-card-badge","Press-on card badge (Gemini)"],["04-logo-jelly-lilac-avatar","Round lilac badge (Gemini)"],["05-logo-editorial-chrome-cherry","Chrome nail, fancy (Gemini)"],
@@ -199,7 +198,7 @@ const $=s=>document.querySelector(s);
 const KEY="claire-picks-v1";let picks=JSON.parse(localStorage.getItem(KEY)||"{}");
 const heartSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12.3 2 8.6 2 5.6 4.4 3.4 7.2 3.4c1.9 0 3.6 1 4.8 2.6 1.2-1.6 2.9-2.6 4.8-2.6C19.6 3.4 22 5.6 22 8.6c0 3.7-3 6.9-10 12.4z" fill="currentColor"/></svg>';
 function card(id,label,img,cls,extra){return `<div class="card" data-id="${id}"><img src="${img}" alt="${label}" class="${cls||""}" loading="eager"><div class="cap"><b>${label}</b>${extra||""}</div><button type="button" class="heart" data-id="${id}" data-label="${label.replace(/"/g,"&quot;")}" aria-pressed="false" aria-label="Love: ${label.replace(/"/g,"&quot;")}">${heartSVG}</button></div>`}
-$("#g-site").innerHTML=SITE.map(([k,t,d,img])=>card("site-"+k,"Website: "+t,img,"tall",`<a href="../${k}/" target="_blank" rel="noopener">Try it →</a><br>${d}`)).join("");
+$("#g-site").innerHTML=SITE.map(([k,t,d,img])=>card("site-"+t.toLowerCase().replace(" ","-"),"Website look: "+t,img,"tall",`<a href="../${k}" target="_blank" rel="noopener">Open it and try the hand →</a><br>${d}`)).join("");
 $("#g-logo").innerHTML=LOGO.map(([f,t])=>card("logo-"+f,t,`../brand/${f}.jpg`)).join("");
 $("#g-toon").innerHTML=TOON.map(([f,t,c])=>card("toon-"+f,t,`../cartoon/${f}`,c)).join("");
 $("#g-outfit").innerHTML=OUTFIT.map(([f,t])=>card("outfit-"+f,"Outfit: "+t,`../cartoon/${f}.jpg`,"wide")).join("");

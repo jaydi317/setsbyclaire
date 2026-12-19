@@ -87,12 +87,13 @@ function render(){
     const chrome=n.finish==="chrome"?`<rect x="-40" y="${-L-10}" width="80" height="${L+20}" fill="url(#chromeG)"/>`:"";
     const sel=S.mode==="one"&&S.sel===i;
     nails+=`<g class="nail" data-i="${i}" tabindex="0" role="button" aria-label="Paint the ${NAMES[i]} nail" transform="rotate(${f.r} ${f.cx} ${f.bot}) translate(${f.cx} ${by})">
-      <g clip-path="url(#cl${i})"><path d="${d}" fill="${n.color}" fill-opacity="${n.finish==="jelly"?.62:1}"/>${pat?`<rect x="-40" y="${-L-10}" width="80" height="${L+20}" fill="url(#pt${i})"/>`:""}${french}${chrome}${shine}</g>
+      <g class="pnt" clip-path="url(#cl${i})"><path d="${d}" fill="${n.color}" fill-opacity="${n.finish==="jelly"?.62:1}"/>${pat?`<rect x="-40" y="${-L-10}" width="80" height="${L+20}" fill="url(#pt${i})"/>`:""}${french}${chrome}${shine}</g>
       <path d="${d}" fill="none" stroke="rgba(40,20,25,.35)" stroke-width="1.4"/>
       <path class="ring" d="${d}" fill="none" stroke="${sel?"#FF6FAE":"transparent"}" stroke-width="${sel?4:10}" ${sel?'stroke-dasharray="5 4"':''}/>
     </g>`;
   });
   svg.innerHTML=`<defs>${defs}</defs>${body}${nails}`;
+  svg.classList.remove("pop");if(S.pop){void svg.getBoundingClientRect();svg.classList.add("pop");S.pop=false}
   syncUI();price();
 }
 
@@ -119,7 +120,7 @@ chips("#c-len",LENGTHS.map(l=>[l[0],l[1]]),()=>S.len,v=>S.len=v);
 $("#c-preset").innerHTML=PRESETS.map(([n],i)=>`<button type="button" class="chip sm" data-p="${i}">${n}</button>`).join("")+`<button type="button" class="chip sm" data-p="r">Surprise me ✨</button>`;
 $("#c-preset").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;
   if(b.dataset.p==="r"){surprise()}else{const p=PRESETS[+b.dataset.p][1]();S.shape=p.shape;S.len=p.len;S.nails=p.nails.map(x=>({...nail(),...x}))}
-  S.mode="all";tip(b.dataset.p==="r"?"Ooh, I'd wear that!":"One of my real sets! Tap a nail to change it.");render()};
+  S.mode="all";S.pop=true;tip(b.dataset.p==="r"?"Ooh, I'd wear that!":"One of my real sets! Tap a nail to change it.");render()};
 function surprise(){const pick=a=>a[Math.floor(Math.random()*a.length)];
   const base=pick(COLORS)[1],acc=pick(ACCENTS)[1],art=pick(ARTS.slice(1))[0],feature=Math.floor(Math.random()*5);
   S.shape=pick(SHAPES)[0];S.len=pick(LENGTHS)[0];
@@ -168,4 +169,13 @@ $("#t-go").onclick=()=>toPNG(c=>{
 });
 
 render();
+/* attract mode: the hand paints itself until someone touches the studio */
+const DEMO=[...PRESETS,"r","r"];
+const LINES=["Cow print and cherry, one of my real sets!","Matcha polka dots!","A classic French.","Candy stripes, every nail different!","Holiday sparkle!","Chrome dream.","Or something totally new...","Surprise!"];
+const LK=document.documentElement.dataset.look;let di=LK==="cherry"?0:LK==="lilac"?5:3,demo=null;const st=$("#studio");
+function demoStep(){const k=DEMO[di%DEMO.length];if(k==="r")surprise();else{const p=k[1]();S.shape=p.shape;S.len=p.len;S.nails=p.nails.map(x=>({...nail(),...x}))}
+  S.mode="all";S.pop=true;tip(LINES[di%LINES.length]+" Tap any nail to try it.");di++;render()}
+function stopDemo(){if(!demo)return;clearInterval(demo);demo=null;st.classList.remove("demo");tip("Your turn! Tap a nail, or pick a color.")}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){demoStep();demo=setInterval(demoStep,2300);st.classList.add("demo");
+  ["pointerdown","keydown"].forEach(ev=>st.addEventListener(ev,stopDemo,true))}
 })();

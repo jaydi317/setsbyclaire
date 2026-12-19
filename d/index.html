@@ -9,7 +9,8 @@
 <meta name="description" content="Custom press-on nail sets, Gel X and extensions by Claire, for friends and family.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shantell+Sans:wght@500;700&family=Shrikhand&family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet">
+<script>(function(){var m=location.search.match(/look=(cherry|lilac)/);if(m)document.documentElement.dataset.look=m[1]})()</script>
 <style>
 :root{
   --paper:#FFF7FA; --gum:#FF6FAE; --gum-dk:#C92E74; --butter:#FFE27A; --lilac:#CDBBFF; --lilac-dk:#7B5CD6;
@@ -43,8 +44,8 @@ h2{font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1;letter-spacing:-
 @media (min-width:900px){.logo{width:200px}}
 .top a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--gum)}
 .hero{display:grid;gap:8px;padding-top:26px;padding-bottom:10px;align-items:center}
-.hero h1{font-weight:800;font-size:clamp(44px,12vw,92px);line-height:.9;letter-spacing:-.05em}
-.hero h1 .hand{display:block;font-size:.5em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-3deg);margin:10px 0 0 4px;line-height:1.1}
+.hero h2{font-weight:800;font-size:clamp(44px,12vw,92px);line-height:.9;letter-spacing:-.05em}
+.hero h2 .hand{display:block;font-size:.5em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-3deg);margin:10px 0 0 4px;line-height:1.1}
 .hero p.sub{font-size:19px;margin-top:16px;max-width:26em}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
 .cta-row small{color:var(--muted);font-size:15px}
@@ -204,9 +205,34 @@ body.review .confirm{display:inline-block}
   .steps{grid-template-columns:repeat(3,1fr)}
   .ask-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
 }
+#studio{padding-top:22px}
+#studio h1.big+.lede{margin-top:22px}
+@media (min-width:900px){#studio h1.big{font-size:76px}}
+.review-btn{display:none!important}
+body.has-review .review-btn{display:block!important}
+#studio h1.big{font-weight:800;font-size:clamp(40px,10.5vw,84px);line-height:.92;letter-spacing:-.05em}
+#studio h1.big .hand{display:block;font-size:.48em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-2deg);margin:10px 0 0 4px;line-height:1.1}
+.handbox{position:relative}
+.demo-tag{display:none;position:absolute;top:12px;left:12px;z-index:2;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;color:var(--gum-dk)}
+#studio.demo .demo-tag{display:inline-flex;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.55}}
+#hand.pop .pnt{transform-box:fill-box;transform-origin:50% 100%;animation:pnt .5s cubic-bezier(.3,1.5,.5,1) both}
+#hand.pop .nail[data-i="1"] .pnt{animation-delay:.07s}#hand.pop .nail[data-i="2"] .pnt{animation-delay:.14s}
+#hand.pop .nail[data-i="3"] .pnt{animation-delay:.21s}#hand.pop .nail[data-i="4"] .pnt{animation-delay:.28s}
+@keyframes pnt{0%{transform:scaleY(.15);opacity:.2}100%{transform:none;opacity:1}}
+/* ---------- looks ---------- */
+html[data-look=cherry]{--paper:#FFFAF6;--gum:#E0213F;--gum-dk:#A3122B;--butter:#FFE27A;--lilac:#FFC9D3;--lilac-dk:#B3123A;--muted:#6E4A4F}
+html[data-look=cherry] body{background-image:repeating-linear-gradient(0deg,rgba(224,33,63,.06) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(224,33,63,.06) 0 22px,transparent 22px 44px);background-size:auto;background-position:0 0}
+html[data-look=cherry] h1,html[data-look=cherry] h2{font-family:"Shrikhand",cursive;font-weight:400;letter-spacing:-.01em;line-height:1}
+html[data-look=cherry] .handbox{background:radial-gradient(circle at 50% 40%,#fff 0,#fff2f2 60%,#ffdcdc 100%)}
+html[data-look=lilac]{--paper:#F6F2FF;--gum:#8F6BF2;--gum-dk:#5E3CCB;--butter:#C8F3E3;--lilac:#FFC8E4;--lilac-dk:#C2408A;--ink:#251B3A;--muted:#5F5577}
+html[data-look=lilac] body{background-image:radial-gradient(#d8ccfb 1.6px,transparent 1.7px),radial-gradient(#bdeedb 1.6px,transparent 1.7px)}
+html[data-look=lilac] h1,html[data-look=lilac] h2{font-family:"Fraunces",serif;font-weight:800;letter-spacing:-.03em}
+html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff 0,#f1ecff 60%,#e2d8ff 100%)}
 </style>
 </head>
 <body>
+<script>if(/review/.test(location.search))document.documentElement.classList.add("hr");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("hr"))document.body.classList.add("has-review")})</script>
 <button class="review-btn" type="button" onclick="document.body.classList.toggle('review')">Review mode</button>
 
 <header class="wrap top">
@@ -215,31 +241,11 @@ body.review .confirm{display:inline-block}
 </header>
 
 <main>
-<div class="wrap hero" id="hero">
-  <div>
-    <h1>Nails you'll show everyone. <span class="hand">made by Claire, for you</span></h1>
-    <p class="sub">Custom press-on sets, Gel X and extensions for friends and family. Pick a look, see the price, and Claire makes it just for you.</p>
-    <div class="cta-row">
-      <a class="btn pink" href="#studio">Design your own set</a>
-      <small>Sets from <b id="from-price">$20</b>. A parent confirms every booking.</small>
-    </div>
-  </div>
-  <div class="stage">
-    <span class="tape" aria-hidden="true"></span>
-    <figure class="polaroid" id="hero-pol" role="button" tabindex="0" aria-label="Show another set">
-      <img id="hero-img" src="../img/sets/set-15.jpg" alt="A nail set Claire made" width="800" height="1000">
-      <figcaption id="hero-cap">cow print and cherry red</figcaption>
-    </figure>
-    <img class="mascot" src="../cartoon/sticker.png" alt="Cartoon Claire holding a nail brush" width="511" height="700">
-    <p class="bubble">Tap the photo to see another set!</p>
-  </div>
-</div>
-
 <section class="wrap" id="studio">
-  <h2>Design your own set.</h2>
-  <p class="lede">Tap a nail to paint it, or paint all five. When you love it, send it to Claire and she'll make it for real. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
+  <h1 class="big">Design your nails. <span class="hand">Claire paints them for real.</span></h1>
+  <p class="lede">Watch the hand paint itself, then tap any nail and make it yours. Love it? Send it to Claire and she'll make the set by hand. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
   <div class="studio">
-    <div class="handbox">
+    <div class="handbox"><span class="demo-tag">● Painting live</span>
       <svg id="hand" viewBox="28 6 430 500" role="img" aria-label="A hand showing your nail design"></svg>
       <div class="coach"><img src="../cartoon/avatar-round.png" alt="" width="64" height="64"><p id="tipline">Tap a nail to paint just that one!</p></div>
     </div>
@@ -276,6 +282,28 @@ body.review .confirm{display:inline-block}
     </div>
   </div>
 </section>
+
+<div class="wrap hero" id="hero">
+  <div>
+    <h2>Nails you'll show everyone. <span class="hand">made by Claire, for you</span></h2>
+    <p class="sub">Custom press-on sets, Gel X and extensions for friends and family. Pick a look, see the price, and Claire makes it just for you.</p>
+    <div class="cta-row">
+      <a class="btn pink" href="#sets">See all her sets</a>
+      <small>Sets from <b id="from-price">$20</b>. A parent confirms every booking.</small>
+    </div>
+  </div>
+  <div class="stage">
+    <span class="tape" aria-hidden="true"></span>
+    <figure class="polaroid" id="hero-pol" role="button" tabindex="0" aria-label="Show another set">
+      <img id="hero-img" src="../img/sets/set-15.jpg" alt="A nail set Claire made" width="800" height="1000">
+      <figcaption id="hero-cap">cow print and cherry red</figcaption>
+    </figure>
+    <img class="mascot" src="../cartoon/sticker.png" alt="Cartoon Claire holding a nail brush" width="511" height="700">
+    <p class="bubble">Tap the photo to see another set!</p>
+  </div>
+</div>
+
+
 
 <section class="wrap" id="sets">
   <h2>Every set here, I made.</h2>
@@ -414,7 +442,7 @@ $("#pay-list").innerHTML=PAY.map(([t,d])=>`<div><b>${t}</b><br>${d}</div>`).join
 $("#form").addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(!f.phone.value.trim()){f.phone.focus();return}$("#done").style.display="flex"});
 
 /* sticky bar after the hero */
-const bar=$("#bar");new IntersectionObserver(([en])=>bar.classList.toggle("show",!en.isIntersecting&&!askVisible)).observe($("#hero"));
+const bar=$("#bar");new IntersectionObserver(([en])=>bar.classList.toggle("show",!en.isIntersecting&&!askVisible)).observe($("#studio"));
 let askVisible=false;new IntersectionObserver(([en])=>{askVisible=en.isIntersecting;if(askVisible)bar.classList.remove("show")}).observe($("#ask"));
 </script>
 <script src="studio.js"></script>

@@ -61,6 +61,21 @@ h2 small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-
 .summary ul{padding-left:20px;margin-top:8px}
 .summary .empty{color:var(--muted)}
 .copied{display:none;margin-top:10px;font-weight:700;color:var(--gum-dk)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;margin:auto}
+dialog.lb::backdrop{background:rgba(42,26,34,.88)}
+dialog.lb figure{background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+dialog.lb img{width:100%;max-height:78vh;object-fit:contain;background:#f6f1ee}
+dialog.lb figcaption{padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center}
+dialog.lb button{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}
+.card img{cursor:zoom-in}
+.wv{display:grid;gap:14px;margin-top:18px}
+@media (min-width:760px){.wv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wv .script ol li p{font-size:15px}
+.shot{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:14px}
+.shot ul{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-weight:700}
+.flow span{background:var(--lilac);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px}
+.flow i{font-style:normal;font-size:22px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
 </style>
 </head>
@@ -68,7 +83,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
 <header class="wrap">
   <img class="logo" src="../brand/logo-sticker.png" alt="Sets by Claire" width="700" height="427">
   <h1>Claire, pick your favorites!</h1>
-  <p>Everything Jimmy's AI team made for your nail business is on this page: your site, logos, cartoon you, the movie, and the script you'd record.</p>
+  <p>Everything Jimmy's AI team made for your nail business is on this page: your site, logos, cartoon you, the movie, the script you'd record, and your welcome video. Tap any picture to see it big.</p>
   <span class="how">Tap the ♡ on everything you love. Then send your picks.</span>
 </header>
 
@@ -87,7 +102,17 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
       <li>Do three takes: one normal, one a bit silly, one like you're sending Maya a voice message.</li>
       <li>Listen back to the first one with earbuds before you do the rest.</li></ol></div>
   </section>
-  <section id="mine"><h2>Your picks</h2><div class="summary" id="summary"></div>
+  <section><h2>8. Your welcome video<small>The real you, filmed on a phone. It plays at the end of whichever cartoon movie you pick.</small></h2>
+  <div class="flow"><span>Cartoon movie (40 sec)</span><i>+</i><span>You say hi and show your nails (30 sec)</span><i>=</i><span>Your website video</span></div>
+  <div class="wv" id="g-welcome"></div>
+  <div class="shot"><b>How to film it (10 minutes)</b><ul>
+    <li>Turn the phone sideways. Stand facing a window so the light is on your face.</li>
+    <li>Phone at eye level, about an arm's length away. A plain wall or your nail table behind you.</li>
+    <li>Have three things ready to hold up: a press-on set in its box, a Gel X hand, and an extensions hand.</li>
+    <li>Film one line at a time, twice each. When you show nails, bring your hand close to the camera and hold still for 2 seconds.</li>
+    <li>Nothing that shows your school, street or house number.</li></ul></div>
+</section>
+<section id="mine"><h2>Your picks</h2><div class="summary" id="summary"></div>
     <p class="copied" id="copied">Copied! Paste it in a text to Jimmy.</p></section>
 </main>
 <footer>Made for Claire with AI · only her family has this link</footer>
@@ -149,6 +174,26 @@ const SCRIPTS=[
   ["24–32s","The handoff",[["Claire","Custom-sized press-ons, Gel X, or extensions from twenty bucks. My dad confirms every booking and payment."]]],
   ["32–40s","The dance",[["Claire","Next time someone says, 'Wait, who did your nails?'... you'll know what to say. Just ask for a set."]]]]]
 ];
+const WELCOME=[
+ ["w-tour","G · Hi, I'm Claire (a quick tour)","About 30 seconds. Friendly, shows all three services.",[
+  ["Line 1","Hello",[["c","Hold up a press-on set and smile."],["Claire","Hi! I'm Claire. Welcome to Sets by Claire."]]],
+  ["Line 2","What I do",[["Claire","I make nails for friends and family. Here's what I do."]]],
+  ["Line 3","Press-ons",[["c","Open the box, show the nails close up."],["Claire","Press-ons: a full set painted by me, sized to your nails. Wear them to the dance, pop them off after."]]],
+  ["Line 4","Gel X",[["c","Show a Gel X hand."],["Claire","Gel X: soft gel tips that look like real long nails."]]],
+  ["Line 5","Extensions",[["c","Show an extensions hand."],["Claire","And extensions, when you want the full look."]]],
+  ["Line 6","How to order",[["Claire","Pick a set from my photos, or design your own right on my website. Tap 'Request a set,' my dad texts you, and I start painting."]]],
+  ["Line 7","Goodbye",[["c","Wave with your nails."],["Claire","Can't wait to make yours!"]]]]],
+ ["w-short","H · The 15-second hi","Short and punchy. Easiest to film.",[
+  ["Line 1","Hello",[["c","Fan out a few press-ons toward the camera."],["Claire","Hi, I'm Claire! Every one of these is hand-painted by me."]]],
+  ["Line 2","What I offer",[["Claire","Press-ons, Gel X and extensions."]]],
+  ["Line 3","How to order",[["Claire","Pick a set or design your own on my site, and I'll make it just for you."]]],
+  ["Line 4","Goodbye",[["c","Wave."],["Claire","Bye!"]]]]],
+ ["w-design","I · Design with me","Show the design-your-own hand on your phone. The 'how did she do that?' one.",[
+  ["Line 1","Hello",[["Claire","Hi, I'm Claire! Want to see something cool?"]]],
+  ["Line 2","The hand",[["c","Show your phone screen with the nail designer."],["Claire","On my website you can design your own nails. Pick a color... add cow print... make them long."]]],
+  ["Line 3","Send it",[["Claire","Then tap 'Send this design to Claire,' and I'll paint it for real."]]],
+  ["Line 4","The real thing",[["c","Hold up a finished set next to the phone."],["Claire","Like this! Press-ons, Gel X or extensions. Ask me for a set!"]]]]]
+];
 /* ======= */
 const $=s=>document.querySelector(s);
 const KEY="claire-picks-v1";let picks=JSON.parse(localStorage.getItem(KEY)||"{}");
@@ -160,8 +205,9 @@ $("#g-toon").innerHTML=TOON.map(([f,t,c])=>card("toon-"+f,t,`../cartoon/${f}`,c)
 $("#g-outfit").innerHTML=OUTFIT.map(([f,t])=>card("outfit-"+f,"Outfit: "+t,`../cartoon/${f}.jpg`,"wide")).join("");
 $("#g-cast").innerHTML=CAST.map(([f,t])=>card("cast-"+f,t,`../cartoon/${f}.jpg`,"wide")).join("");
 $("#g-movie").innerHTML=MOVIE.map(([f,t,d])=>card("movie-"+f,"Scene "+t,`../cartoon/${f}.jpg`,"wide",d)).join("");
-$("#g-script").innerHTML=SCRIPTS.map(([id,t,v,scenes])=>`<div class="script card" data-id="script-${id}" style="display:block"><h3>${t}</h3><p class="vibe">${v}</p><ol>${scenes.map(([tm,n,lines])=>`<li><span class="t">${tm} · ${n}</span>${lines.map(([w,l])=>w==="c"?`<p class="cue">[${l}]</p>`:`<p><span class="who">${w}:</span> "${l}"</p>`).join("")}</li>`).join("")}</ol>
+const scriptHTML=list=>list.map(([id,t,v,scenes])=>`<div class="script card" data-id="script-${id}" style="display:block"><h3>${t}</h3><p class="vibe">${v}</p><ol>${scenes.map(([tm,n,lines])=>`<li><span class="t">${tm} · ${n}</span>${lines.map(([w,l])=>w==="c"?`<p class="cue">[${l}]</p>`:`<p><span class="who">${w}:</span> "${l}"</p>`).join("")}</li>`).join("")}</ol>
   <button type="button" class="heart" data-id="script-${id}" data-label="Script ${t}" aria-pressed="false" aria-label="Love: script ${t}">${heartSVG}</button></div>`).join("");
+$("#g-script").innerHTML=scriptHTML(SCRIPTS);$("#g-welcome").innerHTML=scriptHTML(WELCOME);
 function sync(){document.querySelectorAll(".heart").forEach(h=>{const on=!!picks[h.dataset.id];h.setAttribute("aria-pressed",on);h.closest(".card").classList.toggle("picked",on)});
   const list=Object.values(picks);$("#count").textContent=list.length+" picked";
   $("#summary").innerHTML=list.length?`<b>Claire loves:</b><ul>${list.map(l=>`<li>${l}</li>`).join("")}</ul>`:`<p class="empty">Nothing yet. Tap the ♡ on things you love.</p>`;
@@ -171,6 +217,9 @@ $("#send").onclick=async()=>{const list=Object.values(picks);const text="Claire'
   if(navigator.share){try{await navigator.share({title:"Claire's picks",text});return}catch(e){if(e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(text)}catch(e){}$("#copied").style.display="block";$("#mine").scrollIntoView()};
 sync();
+const lb=document.createElement("dialog");lb.className="lb";lb.innerHTML='<figure><img alt=""><figcaption><span></span><button type="button">Close</button></figcaption></figure>';document.body.appendChild(lb);
+lb.querySelector("button").onclick=()=>lb.close();lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+document.addEventListener("click",e=>{const im=e.target.closest(".card img");if(!im)return;lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.querySelector("span").textContent=im.alt;lb.showModal()});
 </script>
 </body>
 </html>

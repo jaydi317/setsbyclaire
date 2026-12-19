@@ -2,225 +2,572 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="../favicon.png">
-<title>Claire, pick your favorites</title>
+<link rel="icon" href="/favicon.png">
+<title>Sets by Claire</title>
+<meta name="description" content="Custom press-on nail sets, Gel X and extensions by Claire, for friends and family.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shantell+Sans:wght@500;700&family=Shrikhand&family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet">
+<script>(function(){var m=location.search.match(/look=(cherry|lilac)/);if(m)document.documentElement.dataset.look=m[1]})()</script>
 <style>
-:root{--paper:#FFF7FA;--gum:#FF6FAE;--gum-dk:#C92E74;--butter:#FFE27A;--lilac:#CDBBFF;--ink:#2A1A22;--muted:#6B5560}
+:root{
+  --paper:#FFF7FA; --gum:#FF6FAE; --gum-dk:#C92E74; --butter:#FFE27A; --lilac:#CDBBFF; --lilac-dk:#7B5CD6;
+  --cherry:#D2143A; --ink:#2A1A22; --muted:#6B5560; --card:#FFFFFF;
+}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 html,body{overflow-x:clip}
-body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5;padding-bottom:96px;
-  background-image:radial-gradient(#ffd0e4 1.4px,transparent 1.5px);background-size:30px 30px}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;background:var(--paper);
+  background-image:radial-gradient(#ffd0e4 1.4px,transparent 1.5px),radial-gradient(#dcd0ff 1.4px,transparent 1.5px);
+  background-size:34px 34px;background-position:0 0,17px 17px;padding-bottom:84px}
 img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding-left:18px;padding-right:18px}
-header{padding-top:26px;text-align:center}
-header img.logo{width:190px;margin:0 auto;transform:rotate(-3deg)}
-header h1{font-weight:800;font-size:clamp(34px,8vw,60px);letter-spacing:-.04em;line-height:1;margin-top:16px}
-header p{max-width:32em;margin:12px auto 0;color:var(--muted)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 .hand{font-family:"Shantell Sans",cursive;font-weight:700}
-.how{display:inline-block;margin-top:14px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 14px;font-family:"Shantell Sans",cursive;font-weight:700;transform:rotate(-1.5deg)}
-section{padding-top:48px}
-h2{font-weight:800;font-size:clamp(26px,6vw,38px);letter-spacing:-.03em;line-height:1.05}
-h2 small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
-.grid.wide{grid-template-columns:minmax(0,1fr)}
-@media (min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f6f1ee}
-.card img.tall{aspect-ratio:3/4;object-fit:cover;object-position:top}
-.card img.wide{aspect-ratio:16/9}
-.card img.contain{object-fit:contain}
-.card .cap{padding:10px 12px 12px;font-size:15px;line-height:1.3;flex:1}
-.card .cap b{display:block;font-size:16px}
-.card .cap a{color:var(--gum-dk);font-weight:700}
-.heart{position:absolute;top:8px;right:8px;width:50px;height:50px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:3px 3px 0 rgba(42,26,34,.2);transition:transform .15s}
-.heart[aria-pressed="true"]{background:var(--gum);color:#fff;transform:scale(1.08)}
-.heart svg{width:24px;height:24px}
-.card.picked{box-shadow:0 0 0 4px var(--gum)}
-.script{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 18px 16px;position:relative}
-.script h3{font-weight:800;font-size:22px;padding-right:58px}
-.script .vibe{color:var(--muted);font-size:15px;margin:4px 0 10px;padding-right:58px}
-.script ol{list-style:none;display:grid;gap:10px}
-.script li{border-top:2px dashed #eadde3;padding-top:8px}
-.script li .t{font-size:12px;font-weight:800;color:var(--gum-dk);letter-spacing:.02em}
-.script li p{font-size:16px}
-.script .cue{color:var(--muted);font-style:italic;font-size:14px}
-.script .who{font-weight:800}
-.tips{background:var(--butter);border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:14px}
-.tips ol{padding-left:20px;display:grid;gap:6px;margin-top:8px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,247,250,.95);backdrop-filter:blur(8px);border-top:3px solid var(--ink);padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center}
-.bar span{font-weight:800}
-.bar button{background:var(--ink);color:#fff;border:0;border-radius:14px;font-weight:800;padding:14px 20px;min-height:52px;cursor:pointer;box-shadow:3px 3px 0 var(--gum)}
-.summary{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:18px}
-.summary ul{padding-left:20px;margin-top:8px}
-.summary .empty{color:var(--muted)}
-.copied{display:none;margin-top:10px;font-weight:700;color:var(--gum-dk)}
-dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;margin:auto}
-dialog.lb::backdrop{background:rgba(42,26,34,.88)}
-dialog.lb figure{background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden}
-dialog.lb img{width:100%;max-height:78vh;object-fit:contain;background:#f6f1ee}
-dialog.lb figcaption{padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center}
-dialog.lb button{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}
-.card img{cursor:zoom-in}
-.wv{display:grid;gap:14px;margin-top:18px}
-@media (min-width:760px){.wv{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.wv .script ol li p{font-size:15px}
-.shot{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:14px}
-.shot ul{padding-left:20px;display:grid;gap:6px;margin-top:8px}
-.jimmy-pick{background:#fff6c7;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-weight:700}
-.flow span{background:var(--lilac);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px}
-.flow i{font-style:normal;font-size:22px}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{padding-top:56px;padding-bottom:8px}
+h2{font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1;letter-spacing:-.035em}
+.lede{color:var(--muted);font-size:17px;margin-top:10px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:16px;
+  font-weight:800;font-size:18px;padding:16px 24px;min-height:58px;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--gum)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--gum)}
+.btn.pink{background:var(--gum);box-shadow:5px 5px 0 var(--ink)}
+
+/* ---------- hero ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+.tag{display:inline-block;background:var(--butter);border:3px solid var(--ink);border-radius:14px;padding:6px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+.tag b{font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo{width:150px;height:auto;transform:rotate(-3deg);filter:drop-shadow(3px 3px 0 rgba(42,26,34,.18))}
+@media (min-width:900px){.logo{width:200px}}
+.top a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--gum)}
+.hero{display:grid;gap:8px;padding-top:26px;padding-bottom:10px;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(44px,12vw,92px);line-height:.9;letter-spacing:-.05em}
+.hero h1 .hand{display:block;font-size:.5em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-3deg);margin:10px 0 0 4px;line-height:1.1}
+.hero p.sub{font-size:19px;margin-top:24px;max-width:26em}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+.cta-row small{color:var(--muted);font-size:15px}
+.stage{position:relative;margin:26px auto 30px;width:min(86vw,440px)}
+.polaroid{background:#fff;padding:12px 12px 8px;border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(42,26,34,.18);transform:rotate(3deg);cursor:pointer;
+  animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .25s}
+.polaroid figcaption{font-family:"Shantell Sans",cursive;font-weight:700;font-size:20px;text-align:left;padding:6px 26% 2px 6px}
+.polaroid.flip{animation:flip .45s ease}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,226,122,.85);transform:rotate(-4deg);z-index:2}
+.mascot{position:absolute;right:-14px;bottom:-6px;width:24%;max-width:118px;z-index:3;filter:drop-shadow(3px 4px 0 rgba(42,26,34,.2));animation:pop .6s .45s cubic-bezier(.2,1.6,.4,1) both}
+.bubble{position:absolute;left:-10px;bottom:110px;z-index:3;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;font-family:"Shantell Sans",cursive;font-weight:700;font-size:15px;line-height:1.2;max-width:170px;transform:rotate(-3deg);animation:pop .5s .8s both}
+.bubble::after{content:"";position:absolute;right:-12px;bottom:10px;border:8px solid transparent;border-left:12px solid var(--ink)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-6deg)}to{opacity:1;transform:rotate(3deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes flip{0%{transform:rotate(3deg)}50%{transform:rotate(-4deg) scale(.96)}100%{transform:rotate(3deg)}}
+
+/* ---------- builder ---------- */
+.builder{display:grid;gap:18px;margin-top:22px}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:20px}
+.step-q{font-weight:800;font-size:18px;margin:0 0 10px}
+.step-q:not(:first-child){margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:16px;cursor:pointer;min-height:46px}
+.chip[aria-pressed="true"]{background:var(--lilac);box-shadow:3px 3px 0 var(--ink)}
+.chip small{font-weight:500;color:var(--muted)}
+.total{background:var(--butter);border:3px solid var(--ink);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.total .what{font-weight:600}
+.total .amt{font-weight:800;font-size:64px;line-height:1;letter-spacing:-.04em}
+.total .fine{font-size:14px;color:#5a4a20}
+.total .btn{margin-top:10px;width:100%}
+
+
+/* ---------- studio ---------- */
+.studio{display:grid;gap:18px;margin-top:22px}
+.handbox{position:relative;background:radial-gradient(circle at 50% 40%,#fff 0,#ffeef6 60%,#fbe0ee 100%);border:3px solid var(--ink);border-radius:28px;padding:8px 8px 0;overflow:hidden}
+#hand{width:100%;height:auto;display:block;max-height:62vh}
+#hand .nail{cursor:pointer}
+#hand .nail:focus{outline:none}
+#hand .nail:focus-visible .ring{stroke:var(--ink);stroke-width:3}
+.coach{display:flex;align-items:center;gap:10px;padding:6px 6px 12px}.coach img{width:56px;height:56px;flex:none}.coach p{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;font-family:"Shantell Sans",cursive;font-weight:700;font-size:15px;line-height:1.25;position:relative}.coach p::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:10px solid var(--ink)}
+.tools{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:16px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin:14px 0 12px;border-bottom:3px solid var(--ink)}
+.tabs button{flex:1;background:none;border:0;padding:10px 4px;font-weight:800;font-size:16px;cursor:pointer;border-radius:12px 12px 0 0;min-height:46px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.swatches{display:flex;flex-wrap:wrap;gap:9px}
+.sw{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer;padding:0}
+.swatches.small .sw{width:32px;height:32px}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--gum)}
+.mini{font-weight:700;font-size:14px;color:var(--muted);margin:14px 0 8px}
+.chip.sm{padding:8px 12px;min-height:40px;font-size:15px}
+.studio .total{margin-top:16px}
+.studio .total .amt{font-size:52px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.row2 .btn{flex:2;min-width:200px;margin:0}
+.ghost{flex:1;min-width:120px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;font-weight:700;cursor:pointer;min-height:58px;padding:0 14px}
+.design-thumb{display:none;align-items:center;gap:12px;background:#fff6fa;border:2.5px dashed var(--gum);border-radius:14px;padding:8px;margin-top:6px}
+.design-thumb img{width:84px;height:auto;border-radius:10px;border:2px solid var(--ink);background:#fff}
+.design-thumb.on{display:flex}
+@media (min-width:900px){.studio{grid-template-columns:1.05fr 1fr;align-items:start}.handbox{position:sticky;top:16px}}
+
+/* ---------- wall ---------- */
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:24px}
+.pol{min-width:0;background:#fff;padding:8px 8px 4px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(42,26,34,.15);cursor:pointer;text-align:left;width:100%}
+.pol:nth-child(3n+1){transform:rotate(-2.4deg)}.pol:nth-child(3n+2){transform:rotate(1.6deg)}.pol:nth-child(3n){transform:rotate(-.8deg)}
+.pol:hover{transform:rotate(0) scale(1.03);z-index:2;position:relative}
+.pol img{aspect-ratio:1;width:100%;object-fit:cover}
+.pol span{display:flex;align-items:center;justify-content:center;min-height:2.6em;font-family:"Shantell Sans",cursive;font-weight:700;font-size:14px;text-align:center;line-height:1.2;padding:4px 2px 2px}
+.pol.more{display:none}body.all .pol.more{display:block}
+.more-btn{display:block;width:100%;margin-top:22px;background:#fff;border:3px solid var(--ink);border-radius:16px;font-weight:800;font-size:17px;padding:14px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.hint{font-family:"Shantell Sans",cursive;font-weight:700;color:var(--gum-dk);font-size:18px;margin-top:8px;transform:rotate(-1deg)}
+
+/* lightbox */
+dialog{border:3px solid var(--ink);border-radius:22px;padding:14px;max-width:min(92vw,460px);width:100%;background:#fff;box-shadow:10px 10px 0 rgba(42,26,34,.25)}
+dialog::backdrop{background:rgba(42,26,34,.55)}
+dialog img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+dialog h3{font-family:"Shantell Sans",cursive;font-size:24px;margin:10px 2px 4px}
+dialog .row{display:flex;gap:10px;margin-top:10px}
+dialog .row .btn{flex:1;font-size:16px;padding:14px}
+.x{background:#fff;border:2.5px solid var(--ink);border-radius:14px;font-weight:700;padding:0 16px;cursor:pointer;min-height:54px}
+
+/* ---------- meet ---------- */
+.meet{display:grid;gap:22px;margin-top:22px;align-items:start}
+.closet{background:linear-gradient(#fbf8f4,#f3eee8);border:3px solid var(--ink);border-radius:26px;padding:18px;display:grid;grid-template-columns:1fr;gap:14px;position:relative;overflow:hidden}
+.closet .big{height:360px;display:flex;justify-content:center}
+.closet .big img{height:100%;width:auto;mix-blend-mode:multiply}
+.rack{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.hanger{flex:0 0 auto;width:72px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:4px;cursor:pointer;scroll-snap-align:start}
+.hanger img{height:92px;width:100%;object-fit:cover;object-position:50% 20%;border-radius:8px;mix-blend-mode:multiply}
+.hanger span{display:block;font-size:12px;font-weight:600;text-align:center;margin-top:2px}
+.hanger[aria-pressed="true"]{background:var(--lilac);box-shadow:3px 3px 0 var(--ink)}
+.closet .label{position:absolute;top:14px;left:14px;font-family:"Shantell Sans",cursive;font-weight:700;background:var(--butter);border:2.5px solid var(--ink);border-radius:12px;padding:4px 10px;transform:rotate(-3deg)}
+.note{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px;position:relative}
+.note p{font-family:"Shantell Sans",cursive;font-weight:500;font-size:19px;line-height:1.5}
+.note p+p{margin-top:12px}
+.note .sig{font-weight:700;font-size:26px;color:var(--gum-dk);margin-top:10px}
+.real{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--muted)}
+.real img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--ink)}
+
+/* ---------- movie ---------- */
+.film{background:var(--ink);border-radius:26px;padding:22px 0 18px;margin-top:22px;color:#fff;overflow:hidden}
+.film .head{padding:0 22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.film .head b{font-size:22px;font-weight:800}
+.film .head small{color:#e4c9d6}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 22px 8px}
+.frame{flex:0 0 82%;max-width:520px;scroll-snap-align:center;background:#1a0f15;border-radius:14px;padding:8px;border:2px dashed #5a3e4c}
+.frame img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.frame p{font-size:15px;padding:8px 4px 2px;color:#f3e3ea}
+.frame p b{color:var(--butter)}
+
+/* ---------- how / form ---------- */
+.steps{display:grid;gap:14px;margin-top:22px;counter-reset:s;list-style:none}
+.steps li{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px 18px 18px 74px;position:relative;font-size:17px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:42px;height:42px;border-radius:50%;background:var(--gum);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;border:2.5px solid var(--ink)}
+.steps b{display:block;font-size:19px}
+form{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px;margin-top:22px;max-width:640px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:17px "Bricolage Grotesque",sans-serif;border:2.5px solid var(--ink);border-radius:12px;padding:13px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+form .btn{width:100%;margin-top:18px}
+.done img{width:90px;flex:none}.done{gap:12px;align-items:center;display:none;background:var(--butter);border:2.5px solid var(--ink);border-radius:12px;padding:12px;margin-top:14px;font-weight:600}
+.safe{font-size:14px;color:var(--muted);margin-top:12px}
+.venmo{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin-top:14px;box-shadow:5px 5px 0 var(--lilac)}
+.venmo img{width:120px;border-radius:10px}
+.venmo b{font-size:20px;letter-spacing:-.02em}
+.venmo p{font-size:15px;color:var(--muted);margin:4px 0 10px}
+.btn.vbtn{background:#008CFF;box-shadow:4px 4px 0 var(--ink);min-height:50px;padding:12px 20px;font-size:17px}
+@media (min-width:900px){.venmo{grid-template-columns:150px 1fr}.venmo img{width:150px}}
+.pay{display:grid;gap:12px;margin-top:20px;max-width:640px}
+.pay div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px}
+.pay b{font-size:18px}
+footer{text-align:center;padding:48px 0 20px;font-size:14px;color:var(--muted)}
+footer img{width:54px;margin:0 auto 8px}
+
+/* sticky bar (phone) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,247,250,.94);backdrop-filter:blur(8px);border-top:3px solid var(--ink);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .btn{flex:1;min-height:52px;padding:12px;font-size:17px;box-shadow:3px 3px 0 var(--gum)}
+.bar span{font-weight:800;font-size:15px;line-height:1.1}
+.bar span small{display:block;font-weight:500;color:var(--muted)}
+
+.confirm{display:none;background:#FFF2A8;color:#3a3000;font:700 12px "Bricolage Grotesque",sans-serif;padding:2px 7px;border-radius:6px;margin-left:4px;vertical-align:middle}
+body.review .confirm{display:inline-block}
+.review-btn{position:fixed;left:10px;bottom:96px;z-index:30;font:600 12px sans-serif;background:#fff;border:1px solid #ccc;border-radius:999px;padding:6px 10px;cursor:pointer;opacity:.6}
+
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .hero{grid-template-columns:1.05fr .95fr;gap:40px;padding-top:40px}
+  .stage{margin:10px 0 0 auto}
+  .builder{grid-template-columns:1.4fr 1fr;align-items:stretch}
+  .total{justify-content:center}
+  .wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+  .pol span{font-size:17px}
+  .meet{grid-template-columns:1fr 1fr}
+  .closet{grid-template-columns:1fr 90px}
+  .closet .big{height:460px}
+  .rack{flex-direction:column;overflow:visible}
+  .frame{flex-basis:44%}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .ask-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+}
+#studio{padding-top:22px}
+#studio .big+.lede{margin-top:22px}
+@media (min-width:900px){#studio .big{font-size:64px}}
+.review-btn{display:none!important}
+body.has-review .review-btn{display:block!important}
+#studio .big{font-weight:800;font-size:clamp(34px,9vw,64px);line-height:.95;letter-spacing:-.05em}
+#studio .big .hand{display:block;font-size:.48em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-2deg);margin:10px 0 0 4px;line-height:1.1}
+.handbox{position:relative}
+.demo-tag{display:none;position:absolute;top:12px;left:12px;z-index:2;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;color:var(--gum-dk)}
+#studio.demo .demo-tag{display:inline-flex;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.55}}
+#hand.pop .pnt{transform-box:fill-box;transform-origin:50% 100%;animation:pnt .5s cubic-bezier(.3,1.5,.5,1) both}
+#hand.pop .nail[data-i="1"] .pnt{animation-delay:.07s}#hand.pop .nail[data-i="2"] .pnt{animation-delay:.14s}
+#hand.pop .nail[data-i="3"] .pnt{animation-delay:.21s}#hand.pop .nail[data-i="4"] .pnt{animation-delay:.28s}
+@keyframes pnt{0%{transform:scaleY(.15);opacity:.2}100%{transform:none;opacity:1}}
+/* ---------- looks ---------- */
+html[data-look=cherry]{--paper:#FFFAF6;--gum:#E0213F;--gum-dk:#A3122B;--butter:#FFE27A;--lilac:#FFC9D3;--lilac-dk:#B3123A;--muted:#6E4A4F}
+html[data-look=cherry] body{background-image:repeating-linear-gradient(0deg,rgba(224,33,63,.06) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(224,33,63,.06) 0 22px,transparent 22px 44px);background-size:auto;background-position:0 0}
+html[data-look=cherry] h1,html[data-look=cherry] h2{font-family:"Shrikhand",cursive;font-weight:400;letter-spacing:-.01em;line-height:1}
+html[data-look=cherry] .handbox{background:radial-gradient(circle at 50% 40%,#fff 0,#fff2f2 60%,#ffdcdc 100%)}
+html[data-look=lilac]{--paper:#F6F2FF;--gum:#8F6BF2;--gum-dk:#5E3CCB;--butter:#C8F3E3;--lilac:#FFC8E4;--lilac-dk:#C2408A;--ink:#251B3A;--muted:#5F5577}
+html[data-look=lilac] body{background-image:radial-gradient(#d8ccfb 1.6px,transparent 1.7px),radial-gradient(#bdeedb 1.6px,transparent 1.7px)}
+html[data-look=lilac] h1,html[data-look=lilac] h2{font-family:"Fraunces",serif;font-weight:800;letter-spacing:-.03em}
+html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff 0,#f1ecff 60%,#e2d8ff 100%)}
+/* ---------- layouts ---------- */
+[hidden]{display:none!important}
+.send-err{color:#B3123A;font-weight:700;margin-top:10px}
+.ghostlink{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--gum);padding:4px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:22px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.trust li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.menu-intro{display:none}
+html[data-look=cherry] .menu-intro{display:block;margin-bottom:24px}
+html[data-look=cherry] .menu-h2{display:none}
+html[data-look=cherry] #menu{padding-top:26px}
+.menu-intro h1{font-size:clamp(44px,11vw,88px);line-height:.95}
+.menu-intro .hand{display:block;font-size:.45em;color:var(--gum-dk);transform:rotate(-2deg);margin-top:8px}
+.menu-intro .sub{font-size:19px;margin-top:22px;max-width:30em}
+.menu{display:grid;gap:16px;margin-top:20px}
+@media (min-width:860px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--lilac)}
+.mcard .mphoto{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f4eef0}
+.mcard .mphoto img{width:100%;height:100%;object-fit:cover}
+.mcard .mphoto span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.mcard h3{font-weight:800;font-size:26px;letter-spacing:-.02em;margin-top:12px}
+.mcard p{color:var(--muted);font-size:16px;margin-top:4px;flex:1}
+.prices{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.prices li{border:2px solid var(--ink);border-radius:14px;text-align:center;padding:6px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.prices b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.mcard .btn{width:100%;min-height:52px;font-size:17px}
+html[data-look=cherry] .mcard{box-shadow:6px 6px 0 var(--gum)}
+html[data-look=cherry] .prices li{border-style:dashed}
+.heromeet{display:grid;gap:10px;padding-top:24px;align-items:center}
+.heromeet .hi{font-size:30px;color:var(--gum-dk);transform:rotate(-3deg);display:inline-block}
+.heromeet h1{font-size:clamp(40px,10vw,78px);line-height:.98;margin-top:6px}
+.heromeet .sub{font-size:19px;margin-top:16px;max-width:28em}
+.hm-art{position:relative;height:380px;margin-top:10px}
+.hm-art .fan{position:absolute;width:44%;border:8px solid #fff;border-bottom-width:26px;box-shadow:0 10px 24px rgba(37,27,58,.18);border-radius:4px}
+.hm-art .f1{left:2%;top:30px;transform:rotate(-10deg)}
+.hm-art .f2{left:28%;top:0;transform:rotate(2deg)}
+.hm-art .f3{left:54%;top:36px;transform:rotate(11deg)}
+.hm-art .hm-toon{position:absolute;right:0;bottom:-20px;width:26%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+@media (min-width:900px){.heromeet{grid-template-columns:1fr 1fr;gap:40px;padding-top:40px}.hm-art{height:480px}}
+
 </style>
 </head>
 <body>
-<header class="wrap">
-  <img class="logo" src="../brand/logo-sticker.png" alt="Sets by Claire" width="700" height="427">
-  <h1>Claire, pick your favorites!</h1>
-  <p>Everything Jimmy's AI team made for your nail business is on this page: your site, logos, cartoon you, the movie, the script you'd record, and your welcome video. Tap any picture to see it big.</p>
-  <span class="how">Tap the ♡ on everything you love. Then send your picks.</span>
+<script>if(/review/.test(location.search))document.documentElement.classList.add("hr");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("hr"))document.body.classList.add("has-review")})</script>
+<button class="review-btn" type="button" onclick="document.body.classList.toggle('review')">Review mode</button>
+
+<header class="wrap top">
+  <img class="logo" src="/brand/logo-cherry-gloss.png" alt="Sets by Claire" width="482" height="327">
+  <a href="#ask">Ask for a set</a>
 </header>
 
-<main class="wrap">
-  <section><h2>1. Your website<small>Three different layouts. Open each one, scroll all the way down, and try designing some nails!</small></h2><div class="grid" id="g-site"></div></section>
-  <section><h2>2. Your logo<small>Two AIs made these: Codex and Gemini.</small></h2><div class="grid four" id="g-logo"></div></section>
-  <section><h2>3. Cartoon you<small>Which style looks most like you?</small></h2><div class="grid four" id="g-toon"></div></section>
-  <section><h2>4. Cartoon you: outfits<small>Gemini made you six outfits. Heart the ones you like.</small></h2><div class="grid" id="g-outfit"></div></section>
-  <section><h2>5. The cast of the movie<small>Your friend Maya, your dad, and the press-on box.</small></h2><div class="grid" id="g-cast"></div></section>
-  <section><h2>6. The movie storyboard<small>"Who did your nails?" About 40 seconds, 5 scenes.</small></h2><div class="grid wide" id="g-movie"></div></section>
-  <section><h2>7. The script you'd record<small>Six ideas: A to C from Astra, D to F from Gemini. You can change any word so it sounds like you.</small></h2><div class="grid wide" id="g-script"></div>
-    <div class="tips"><b>Recording tips (for when you pick one)</b><ol>
-      <li>Stand facing an open closet full of clothes. They soak up the echo.</li>
-      <li>Turn on Do Not Disturb. Hold the phone at mouth height, a hand-span away, a little to the side.</li>
-      <li>Read one scene at a time, with two quiet seconds before and after.</li>
-      <li>Do three takes: one normal, one a bit silly, one like you're sending Maya a voice message.</li>
-      <li>Listen back to the first one with earbuds before you do the rest.</li></ol></div>
-  </section>
-  <section><h2>8. Your welcome video<small>The real you, filmed on a phone. It plays at the end of whichever cartoon movie you pick.</small></h2>
-  <p class="jimmy-pick"><b>Uncle Jimmy's pick:</b> cartoon script <b>A · My favorite part</b>, then welcome video <b>G · Hi, I'm Claire</b>, joined into one video of about 70 seconds. You and your dad can still pick different ones.</p>
-  <div class="flow"><span>Cartoon movie (40 sec)</span><i>+</i><span>You say hi and show your nails (30 sec)</span><i>=</i><span>Your website video</span></div>
-  <div class="wv" id="g-welcome"></div>
-  <div class="shot"><b>How to film it (10 minutes)</b><ul>
-    <li>Turn the phone sideways. Stand facing a window so the light is on your face.</li>
-    <li>Phone at eye level, about an arm's length away. A plain wall or your nail table behind you.</li>
-    <li>Have three things ready to hold up: a press-on set in its box, a Gel X hand, and an extensions hand.</li>
-    <li>Film one line at a time, twice each. When you show nails, bring your hand close to the camera and hold still for 2 seconds.</li>
-    <li>Nothing that shows your school, street or house number.</li></ul></div>
+<main>
+<section class="wrap" id="studio">
+  <h2 class="big">Can't decide? Design your own. <span class="hand">Claire paints it for real.</span></h2>
+  <p class="lede">Watch the hand paint itself, then tap any nail and make it yours. Love it? Send it to Claire and she'll make the set by hand. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
+  <div class="studio">
+    <div class="handbox"><span class="demo-tag">● Painting live</span>
+      <svg id="hand" viewBox="28 6 430 500" role="img" aria-label="A hand showing your nail design"></svg>
+      <div class="coach"><img src="/cartoon/avatar-hoodie.png" alt="" width="64" height="64"><p id="tipline">Tap a nail to paint just that one!</p></div>
+    </div>
+    <div class="tools">
+      <div class="modes" role="group" aria-label="What to paint">
+        <button type="button" class="chip" data-mode="all" aria-pressed="true">Paint all 5 nails</button>
+        <button type="button" class="chip" data-mode="one" aria-pressed="false">Just one nail</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="color" aria-selected="true">Color</button>
+        <button type="button" role="tab" data-tab="art" aria-selected="false">Art</button>
+        <button type="button" role="tab" data-tab="shape" aria-selected="false">Shape</button>
+        <button type="button" role="tab" data-tab="skin" aria-selected="false">Skin</button>
+      </div>
+      <div class="tabpanel" data-panel="color"><div class="swatches" id="sw-color"></div>
+        <p class="mini">Finish</p><div class="chips" id="c-finish"></div></div>
+      <div class="tabpanel" data-panel="art" hidden><div class="chips" id="c-art"></div>
+        <p class="mini">Art color</p><div class="swatches small" id="sw-accent"></div>
+        <p class="mini">Tips</p><div class="chips" id="c-french"></div></div>
+      <div class="tabpanel" data-panel="shape" hidden><div class="chips" id="c-shape"></div>
+        <p class="mini">Length</p><div class="chips" id="c-len"></div></div>
+      <div class="tabpanel" data-panel="skin" hidden><div class="swatches" id="sw-skin"></div><p class="mini">Pick the one closest to yours.</p></div>
+      <p class="mini">Start from one of Claire's sets</p>
+      <div class="chips" id="c-preset"></div>
+      <div class="total" aria-live="polite">
+        <span class="what" id="t-what"></span>
+        <span class="amt" id="t-amt"></span>
+        <span class="fine">As custom press-ons. Gel X or extensions? Pick it on the form.</span>
+        <div class="row2">
+          <button class="btn" type="button" id="t-go">Send this design to Claire</button>
+          <button class="ghost" type="button" id="t-save">Save picture</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-<section id="mine"><h2>Your picks</h2><div class="summary" id="summary"></div>
-    <p class="copied" id="copied">Copied! Paste it in a text to Jimmy.</p></section>
-</main>
-<footer>Made for Claire with AI · only her family has this link</footer>
 
-<div class="bar"><span id="count">0 picked</span><button type="button" id="send">Send my picks to Jimmy</button></div>
+<section class="wrap heromeet" id="heromeet">
+  <div class="hm-text">
+    <p class="hand hi">Hi, I'm Claire!</p>
+    <h1>I paint nails for my friends and family.</h1>
+    <p class="sub">Custom press-ons, Gel X and extensions, hand-painted and made to fit you. Sets from $20.</p>
+    <div class="cta-row"><a class="btn pink" href="#ask">Ask me for a set</a><a class="ghostlink" href="#sets">see my sets</a></div>
+  </div>
+  <div class="hm-art" aria-hidden="true">
+    <img class="fan f1" src="/img/sets/set-19.jpg" alt="" width="800" height="1000">
+    <img class="fan f2" src="/img/sets/set-07.jpg" alt="" width="800" height="1000">
+    <img class="fan f3" src="/img/sets/set-15.jpg" alt="" width="800" height="1000">
+    <img class="hm-toon" src="/cartoon/claire-hoodie.png" alt="" width="284" height="858">
+  </div>
+</section>
+
+<section class="wrap" id="menu">
+  <div class="menu-intro">
+    <h1>Custom nails by Claire. <span class="hand">pick your set</span></h1>
+    <p class="sub">Hand-painted for friends and family. Every set is made just for you.</p>
+  </div>
+  <h2 class="menu-h2">What I make</h2>
+  <div class="menu" id="menu-cards"></div>
+  <p class="safe">Add $5 for nail art, chrome or a French tip. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
+</section>
+
+<div class="wrap hero" id="hero">
+  <div>
+    <h1>Custom nails by Claire. <span class="hand">hand-painted, made for you</span></h1>
+    <p class="sub">Press-ons, Gel X and extensions for friends and family. Sets from <b id="from-price">$20</b>.</p>
+    <div class="cta-row">
+      <a class="btn pink" href="#ask">Ask for a set</a>
+      <a class="ghostlink" href="#studio">or design your own</a>
+    </div>
+    <ul class="trust"><li>23 sets made so far</li><li>A parent OKs every booking</li><li>Pay with Venmo or cash</li></ul>
+  </div>
+  <div class="stage">
+    <span class="tape" aria-hidden="true"></span>
+    <figure class="polaroid" id="hero-pol" role="button" tabindex="0" aria-label="Show another set">
+      <img id="hero-img" src="/img/sets/set-15.jpg" alt="A nail set Claire made" width="800" height="1000">
+      <figcaption id="hero-cap">cow print and cherry red</figcaption>
+    </figure>
+    <img class="mascot" src="/cartoon/claire-hoodie.png" alt="Cartoon Claire in her green hoodie" width="284" height="858">
+    <p class="bubble">I painted every one of these!</p>
+  </div>
+</div>
+
+
+
+<section class="wrap" id="sets">
+  <h2>Every set here, I made.</h2>
+  <p class="hint">Tap one you love and ask for one like it.</p>
+  <div class="wall" id="wall"></div>
+</section>
+
+<dialog id="lb" aria-labelledby="lb-cap">
+  <div class="lb-nav"><button class="x" id="lb-prev" type="button" aria-label="Previous nail set">←</button><span id="lb-count" aria-live="polite"></span><button class="x" id="lb-next" type="button" aria-label="Next nail set">→</button></div>
+  <img id="lb-img" src="" alt="">
+  <h3 id="lb-cap"></h3>
+  <div class="row">
+    <button class="btn pink" type="button" id="lb-want">I want one like this</button>
+    <button class="x" type="button" id="lb-close">Close</button>
+  </div>
+</dialog>
+
+<section class="wrap" id="meet">
+  <h2>Hi, I'm Claire.</h2>
+  <div class="meet">
+    <div class="closet">
+      <span class="label">Dress me up!</span>
+      <div class="big"><img id="outfit-big" src="/cartoon/outfit-cozy.jpg" alt="Cartoon Claire in her cozy hoodie" width="419" height="700"></div>
+      <div class="rack" id="rack" role="group" aria-label="Pick Claire's outfit"></div>
+    </div>
+    <div class="note">
+      <p>I've been doing nails for my friends for a while, and now I make custom press-on sets too. You pick the colors and the vibe, and I make them fit your nails exactly.</p>
+      <p>My favorite part is hand-painting the little details. If a design won't hold up, I'll tell you honestly and we'll find one that will.</p>
+      <p class="sig">xo, Claire <span class="confirm">CONFIRM: Claire's own words</span></p>
+      <div class="real"><img src="/img/claire.jpg" alt="Claire" width="58" height="58"><span>The real Claire. The cartoon was made for her site.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="movie">
+  <h2>Coming soon: the movie.</h2>
+  <p class="lede">A 40-second cartoon called <b>"Who did your nails?"</b> Here's the storyboard.</p>
+  <div class="film">
+    <div class="head"><b>Who did your nails?</b><small>Swipe the frames</small></div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section class="wrap" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Ask for a set</b>Pick a set you love, or design your own. Takes a minute.</li>
+    <li><b>Claire texts you back</b>To confirm your set, the price and a pick-up time. A parent OKs every booking.</li>
+    <li><b>Pick up and pay</b>Your set is ready in a few days. Pay with Venmo or cash. <span class="confirm">CONFIRM: ready time</span></li>
+  </ol>
+</section>
+
+<section class="wrap" id="ask">
+  <div class="ask-grid">
+    <div>
+      <h2>Ask for a set</h2>
+      <p class="lede">Nothing to pay yet. Claire's dad texts you back.</p>
+      <form id="form" novalidate>
+        <label for="f-name">Your first name</label><input id="f-name" name="name" autocomplete="given-name">
+        <label for="f-phone">Phone for texts (or your parent's)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        <div class="design-thumb" id="design-thumb"><img id="design-img" alt="Your nail design"><span><b>Your design is attached.</b><br><small>Claire will see exactly this.</small></span></div>
+        <label for="f-set">Which set?</label><select id="f-set" name="set"></select>
+        <label for="f-when">When do you need them?</label><input id="f-when" name="when" placeholder="This weekend, before the dance, no rush...">
+        <label for="f-idea">Colors or ideas</label><textarea id="f-idea" name="idea" rows="3" placeholder="Short almond, baby blue, little hearts"></textarea>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn" type="submit">Send to Claire</button>
+        <p class="send-err" id="send-err" role="alert" hidden>That didn't go through. <a id="send-mail" href="#">Email it to Claire instead</a> (your request is already filled in), or tap Try again.</p>
+        <div class="done" id="done" role="status"><img src="/cartoon/avatar-hoodie.png" alt="" width="256" height="256"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>Your request went to Claire. She'll text you soon to confirm, then you can pay on Venmo @setsbyclaire.</p></div>
+        <p class="safe">Your info only goes to Claire's family. It's never posted.</p>
+      </form>
+    </div>
+    <div id="pay">
+      <h2 style="margin-top:8px">How to pay</h2>
+      <div class="venmo">
+        <img src="/brand/venmo-qr.png" alt="QR code for Sets By Claire on Venmo" width="740" height="740">
+        <div><b>Venmo: @setsbyclaire</b><p>Once Claire's dad confirms your set, scan the code with your phone camera or tap the button.</p>
+          <a class="btn vbtn" href="https://venmo.com/u/setsbyclaire" target="_blank" rel="noopener">Pay on Venmo</a></div>
+      </div>
+      <div class="pay" id="pay-list"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <img src="/brand/logo-cherry-gloss.png" alt="Sets by Claire" width="482" height="327" style="width:140px">
+  Sets by Claire · for friends and family · every booking confirmed by a parent
+</footer>
+
+<div class="bar" id="bar">
+  <span id="bar-price">$20<small>and up</small></span>
+  <a class="btn" href="#ask">Ask for a set</a>
+</div>
 
 <script>
-const SITE=[["d/","Bubblegum: your nails first","Opens on a big photo of your nails that changes by itself, your prices, and an Ask for a set button. The design-your-own hand is further down.","../shots/look-bubblegum.png"],
- ["d/?look=cherry","Cherry Pop: the menu first","Opens like a soda-shop menu: press-ons, Gel X and extensions with prices. Matches the cherry logo.","../shots/look-cherry.png"],
- ["d/?look=lilac","Lilac Dream: meet Claire first","Opens with cartoon you saying hi, with your nails fanned out behind you. The most personal one.","../shots/look-lilac.png"]];
-const LOGO=[["codex-03-handwritten-sticker","Cherry sticker (Codex)"],["codex-02-press-on-card-badge","Cherry press-on card (Codex)"],["codex-01-cherry-nail-dot","Chunky cherry, nail dot (Codex)"],
- ["codex-04-modern-french-tip","Modern French tip (Codex)"],["03-logo-chrome-cherry-sticker","Cherry sticker (Gemini)"],["01-logo-almond-tip-dot","Nail-tip dot (Gemini)"],
- ["02-logo-presson-card-badge","Press-on card badge (Gemini)"],["04-logo-jelly-lilac-avatar","Round lilac badge (Gemini)"],["05-logo-editorial-chrome-cherry","Chrome nail, fancy (Gemini)"],
- ["codex-05-nail-icon-master","Icon only (Codex)"],["06-icon-favicon-french-tip","Icon only (Gemini)"]];
-const TOON=[["sticker.png","Comic sticker (Gemini)","contain"],["avatar-round.png","Round profile picture (Gemini)","contain"],
- ["c-claire-lilac-apron.jpg","Movie style, apron (Codex)",""],["c-claire-green-hoodie-cartoon.jpg","Movie style, hoodie (Codex)",""]];
-const OUTFIT=[["g-02-claire-3d-outfit2-nail-artist-apron","Nail artist"],["g-01-claire-3d-outfit1-cozy-hoodie","Cozy hoodie"],["g-03-claire-3d-outfit3-school-day","School day"],
- ["g-04-claire-3d-outfit4-holiday-sweater","Holiday sweater"],["g-05-claire-3d-outfit5-summer-casual","Summer"],["g-06-claire-3d-outfit6-winter-formal","Winter dance"]];
-const CAST=[["c-maya","Maya, your friend in the movie (voiced by your sister)"],["c-dad","Your dad (he gets a line!)"],["c-prop","The press-on box"]];
-const MOVIE=[["c-scene-01-plain-nails","1. Plain nails","A dance is coming and Maya's nails are plain."],["c-scene-02-the-text","2. The text","You get her message and grin."],
- ["c-scene-03-the-making","3. The making","One magic brush stroke at a time."],["c-scene-04-the-handoff","4. The handoff","You hand her the box. Dad smiles from the door."],
- ["c-scene-05-the-dance","5. The dance","\"Who did your nails?!\""]];
-const SCRIPTS=[
- ["astra-a","A · My favorite part","You tell the story like you're letting a friend in on a secret.",[
-  ["0–8s","Plain nails",[["c","Soft strings. Maya sighs."],["Claire","Maya's dress was ready for the dance."],["Claire","Her nails had other plans. Apparently, they were staying home."]]],
-  ["8–16s","The text",[["c","Ping!"],["Claire","She asked if I could make her press-ons."],["Claire","I typed 'sure.'"],["Claire","With eleven exclamation points."]]],
-  ["16–24s","The making",[["Claire","(softly) Last one."],["c","One brush swish, a little trail of bells."]]],
-  ["24–32s","The handoff",[["Maya","(opening the box, gasps) Claire. These are SO cute."],["Claire","My favorite part? Watching her face when she sees them."],["c","Dad leans in the doorway and wiggles his plain fingers."],["Dad","So... do you do dads?"],["Claire","(not even looking up) Nope."]]],
-  ["32–40s","The dance",[["Friends","Who did your nails?!"],["Maya","(pointing, proud) Her!"],["Claire","(a little shy) That was me."],["Claire","Want some? Just ask me for a set."]]]]],
- ["astra-b","B · Which finger? (Astra's favorite)","Two voices: you and a friend as Maya. Maya is very serious about a very small cow.",[
-  ["0–8s","Plain nails",[["c","Three dainty piano notes. A long sigh."],["Maya","Okay, you guys. I got a dress. I got shoes."],["Maya","(to her fingertips) What are you wearing?"]]],
-  ["8–16s","The text",[["Maya","Claire, can you make me press-ons? Lilac, like my dress?"],["Claire","Yeah!"],["Maya","And cow print?"],["Claire","Which finger?"]]],
-  ["16–24s","The making",[["c","One soft brush stroke. Sparkles."]]],
-  ["24–32s","The handoff",[["Maya","(delighted whisper) You put it on both pinkies."],["Claire","I didn't want one to get lonely."]]],
-  ["32–40s","The dance",[["Friends","Who did your nails?!"],["Maya","Claire! Look at my pinky!"],["c","One tiny moo."],["Maya","Ask her for a set!"]]]]],
- ["astra-c","C · Pick one","Punchy, talks straight to the viewer. Works for TikTok too.",[
-  ["0–8s","Plain nails",[["Claire","Can't pick a color?"],["Claire","Maya couldn't even pick a pattern."]]],
-  ["8–16s","The text",[["Claire","She texted me, 'Cherries or cow print? Silver or lilac? Wait. Polka dots?'"],["Claire","Why pick?"]]],
-  ["16–24s","The making",[["c","Brush swish. Sparkles ring out."]]],
-  ["24–32s","The handoff",[["Claire","Five designs. One set of press-ons."],["Claire","I painted every little dot by hand."]]],
-  ["32–40s","The dance",[["Friends","Who did your nails?!"],["Claire","I did! What would you put on yours?"],["Claire","Ask me for a set."]]]]]
- ,["gemini-a","D · Claire tells it (Gemini's favorite)","Just your voice, so you can record it tonight in about 5 minutes.",[
-  ["0–8s","Plain nails",[["c","Soft guitar. A funny little sigh."],["Claire","You know when your dress is ready for the dance... and then you look at your plain nails?"]]],
-  ["8–16s","The text",[["c","Pop-ding!"],["Claire","That's when my friends text me. I'm Claire, and I make custom nails for friends and family."]]],
-  ["16–24s","The making",[["Claire","You pick the vibe. I hand-paint every detail."]]],
-  ["24–32s","The handoff",[["Claire","Press-ons sized to your nails, Gel X, or extensions, starting at twenty dollars. My dad handles bookings and payment."]]],
-  ["32–40s","The dance",[["c","Friends gasp: whoaaa!"],["Claire","So when everyone asks, 'Who did your nails?'... tell them Claire did. And just ask for a set."]]]]],
- ["gemini-b","E · Maya's thoughts","Two voices again, but Maya only thinks out loud.",[
-  ["0–8s","Plain nails",[["Maya","Okay... sparkly dress? Check. Shoes? Check. My nails?"],["Maya","Yeah... I need Claire."]]],
-  ["8–16s","The text",[["c","Pop-ding!"],["Claire","Every time my phone buzzes like that, I already know. I make custom nails for friends and family."]]],
-  ["16–24s","The making",[["Claire","Hand-painted, and sized just for you."]]],
-  ["24–32s","The handoff",[["Claire","Press-on sets, Gel X, or extensions start at twenty bucks, and my dad handles every booking and payment."]]],
-  ["32–40s","The dance",[["Maya","Wait till they ask, 'Who did your nails?'"],["Claire","Tell them Sets by Claire, and just ask for a set."]]]]],
- ["gemini-c","F · Big dance tonight","Starts with a hook in the first 2 seconds. Good for TikTok.",[
-  ["0–8s","Plain nails",[["Claire","Big dance tonight, and plain nails?"],["Claire","Yeah, we're fixing that."]]],
-  ["8–16s","The text",[["Claire","One text with your colors and vibe, and I'm on it. I'm Claire, making sets for friends and family."]]],
-  ["16–24s","The making",[["Claire","Every tiny detail, painted by hand."]]],
-  ["24–32s","The handoff",[["Claire","Custom-sized press-ons, Gel X, or extensions from twenty bucks. My dad confirms every booking and payment."]]],
-  ["32–40s","The dance",[["Claire","Next time someone says, 'Wait, who did your nails?'... you'll know what to say. Just ask for a set."]]]]]
-];
-const WELCOME=[
- ["w-tour","G · Hi, I'm Claire (a quick tour)","About 30 seconds. Friendly, shows all three services.",[
-  ["Line 1","Hello",[["c","Hold up a press-on set and smile."],["Claire","Hi! I'm Claire. Welcome to Sets by Claire."]]],
-  ["Line 2","What I do",[["Claire","I make nails for friends and family. Here's what I do."]]],
-  ["Line 3","Press-ons",[["c","Open the box, show the nails close up."],["Claire","Press-ons: a full set painted by me, sized to your nails. Wear them to the dance, pop them off after."]]],
-  ["Line 4","Gel X",[["c","Show a Gel X hand."],["Claire","Gel X: soft gel tips that look like real long nails."]]],
-  ["Line 5","Extensions",[["c","Show an extensions hand."],["Claire","And extensions, when you want the full look."]]],
-  ["Line 6","How to order",[["Claire","Pick a set from my photos, or design your own right on my website. Tap 'Ask for a set,' I text you back, and I start painting."]]],
-  ["Line 7","Goodbye",[["c","Wave with your nails."],["Claire","Can't wait to make yours!"]]]]],
- ["w-short","H · The 15-second hi","Short and punchy. Easiest to film.",[
-  ["Line 1","Hello",[["c","Fan out a few press-ons toward the camera."],["Claire","Hi, I'm Claire! Every one of these is hand-painted by me."]]],
-  ["Line 2","What I offer",[["Claire","Press-ons, Gel X and extensions."]]],
-  ["Line 3","How to order",[["Claire","Pick a set or design your own on my site, and I'll make it just for you."]]],
-  ["Line 4","Goodbye",[["c","Wave."],["Claire","Bye!"]]]]],
- ["w-design","I · Design with me","Show the design-your-own hand on your phone. The 'how did she do that?' one.",[
-  ["Line 1","Hello",[["Claire","Hi, I'm Claire! Want to see something cool?"]]],
-  ["Line 2","The hand",[["c","Show your phone screen with the nail designer."],["Claire","On my website you can design your own nails. Pick a color... add cow print... make them long."]]],
-  ["Line 3","Send it",[["Claire","Then tap 'Send this design to Claire,' and I'll paint it for real."]]],
-  ["Line 4","The real thing",[["c","Hold up a finished set next to the phone."],["Claire","Like this! Press-ons, Gel X or extensions. Ask me for a set!"]]]]]
-];
-/* ======= */
-const $=s=>document.querySelector(s);
-const KEY="claire-picks-v1";let picks=JSON.parse(localStorage.getItem(KEY)||"{}");
-const heartSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12.3 2 8.6 2 5.6 4.4 3.4 7.2 3.4c1.9 0 3.6 1 4.8 2.6 1.2-1.6 2.9-2.6 4.8-2.6C19.6 3.4 22 5.6 22 8.6c0 3.7-3 6.9-10 12.4z" fill="currentColor"/></svg>';
-function card(id,label,img,cls,extra){return `<div class="card" data-id="${id}"><img src="${img}" alt="${label}" class="${cls||""}" loading="eager"><div class="cap"><b>${label}</b>${extra||""}</div><button type="button" class="heart" data-id="${id}" data-label="${label.replace(/"/g,"&quot;")}" aria-pressed="false" aria-label="Love: ${label.replace(/"/g,"&quot;")}">${heartSVG}</button></div>`}
-$("#g-site").innerHTML=SITE.map(([k,t,d,img])=>card("site-"+t.toLowerCase().replace(" ","-"),"Website look: "+t,img,"tall",`<a href="../${k}" target="_blank" rel="noopener">Open it and try the hand →</a><br>${d}`)).join("");
-$("#g-logo").innerHTML=LOGO.map(([f,t])=>card("logo-"+f,t,`../brand/${f}.jpg`)).join("");
-$("#g-toon").innerHTML=TOON.map(([f,t,c])=>card("toon-"+f,t,`../cartoon/${f}`,c)).join("");
-$("#g-outfit").innerHTML=OUTFIT.map(([f,t])=>card("outfit-"+f,"Outfit: "+t,`../cartoon/${f}.jpg`,"wide")).join("");
-$("#g-cast").innerHTML=CAST.map(([f,t])=>card("cast-"+f,t,`../cartoon/${f}.jpg`,"wide")).join("");
-$("#g-movie").innerHTML=MOVIE.map(([f,t,d])=>card("movie-"+f,"Scene "+t,`../cartoon/${f}.jpg`,"wide",d)).join("");
-const scriptHTML=list=>list.map(([id,t,v,scenes])=>`<div class="script card" data-id="script-${id}" style="display:block"><h3>${t}</h3><p class="vibe">${v}</p><ol>${scenes.map(([tm,n,lines])=>`<li><span class="t">${tm} · ${n}</span>${lines.map(([w,l])=>w==="c"?`<p class="cue">[${l}]</p>`:`<p><span class="who">${w}:</span> "${l}"</p>`).join("")}</li>`).join("")}</ol>
-  <button type="button" class="heart" data-id="script-${id}" data-label="Script ${t}" aria-pressed="false" aria-label="Love: script ${t}">${heartSVG}</button></div>`).join("");
-$("#g-script").innerHTML=scriptHTML(SCRIPTS);$("#g-welcome").innerHTML=scriptHTML(WELCOME);
-function sync(){document.querySelectorAll(".heart").forEach(h=>{const on=!!picks[h.dataset.id];h.setAttribute("aria-pressed",on);h.closest(".card").classList.toggle("picked",on)});
-  const list=Object.values(picks);$("#count").textContent=list.length+" picked";
-  $("#summary").innerHTML=list.length?`<b>Claire loves:</b><ul>${list.map(l=>`<li>${l}</li>`).join("")}</ul>`:`<p class="empty">Nothing yet. Tap the ♡ on things you love.</p>`;
-  localStorage.setItem(KEY,JSON.stringify(picks))}
-document.addEventListener("click",e=>{const h=e.target.closest(".heart");if(!h)return;const id=h.dataset.id;if(picks[id])delete picks[id];else picks[id]=h.dataset.label;sync()});
-$("#send").onclick=async()=>{const list=Object.values(picks);const text="Claire's picks for Sets by Claire:\n"+(list.length?list.map(l=>"• "+l).join("\n"):"(nothing picked yet)");
-  if(navigator.share){try{await navigator.share({title:"Claire's picks",text});return}catch(e){if(e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(text)}catch(e){}$("#copied").style.display="block";$("#mine").scrollIntoView()};
-sync();
-const lb=document.createElement("dialog");lb.className="lb";lb.innerHTML='<figure><img alt=""><figcaption><span></span><button type="button">Close</button></figcaption></figure>';document.body.appendChild(lb);
-lb.querySelector("button").onclick=()=>lb.close();lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-document.addEventListener("click",e=>{const im=e.target.closest(".card img");if(!im)return;lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.querySelector("span").textContent=im.alt;lb.showModal()});
+/* ===== one place to edit: prices, photos, outfits, movie, payment ===== */
+const TYPES=[{id:"press",label:"Custom press-ons",short:"press-ons",p:{short:20,medium:25,long:30}},
+             {id:"gelx",label:"Gel X",short:"Gel X",p:{short:25,medium:30,long:35}},
+             {id:"ext",label:"Extensions",short:"extensions",p:{short:30,medium:35,long:40}}];
+const SETS=[["set-15","cow print and cherry red"],["set-10","3D clouds and citrus"],["set-07","matcha polka dots"],["set-14","mint and tiger stripe"],
+ ["set-19","hand-painted rose"],["set-05","evergreen trees"],["set-21","candy stripes and gems"],["set-17","mocha dots"],["set-04","classic French"],
+ ["set-08","dalmatian dots"],["set-06","little characters"],["set-22","pink plaid"],["set-16","animal print and stars"],["set-11","butter florals"],
+ ["set-03","zebra French"],["set-02","cherry French"],["set-13","matching friend sets"],["set-20","strawberry tips"],["set-01","pink French hearts"],
+ ["set-09","dots and faces"],["set-12","summer mix"],["set-18","silver glitter"],["set-23","burgundy and gems"]];
+const HERO=["set-15","set-10","set-19","set-14","set-07","set-21"];
+const OUTFITS=[["cozy","Cozy"],["apron","Nail artist"],["school","School"],["holiday","Holiday"],["summer","Summer"],["formal","Dance"]];
+const MOVIE=[["scene-01-plain-nails","Plain nails","A big dance is coming and Maya's nails are… plain."],
+ ["scene-02-the-text","The text","Claire gets the message and grabs her brush."],
+ ["scene-03-the-making","The making","A little magic, one nail at a time."],
+ ["scene-04-the-handoff","The handoff","The set, in a box with a bow. Dad waves from the door."],
+ ["scene-05-the-dance","The dance","\"Who did your nails?!\""]];
+const PAY=[["No Venmo?","Cash is fine. Bring it when you pick up your set."]];
+/* ===================================================================== */
+const $=s=>document.querySelector(s), src=id=>`/img/sets/${id}.jpg`, cap=id=>(SETS.find(s=>s[0]===id)||[,""])[1];
+$("#from-price").textContent="$"+Math.min(...TYPES.map(t=>t.p.short));
+$("#f-set").innerHTML=TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join("")+`<option value="unsure">Not sure yet</option>`;
+
+/* hero shuffle */
+let h=0;const pol=$("#hero-pol");
+function nextHero(){h=(h+1)%HERO.length;pol.classList.remove("flip");void pol.offsetWidth;pol.classList.add("flip");
+  $("#hero-img").style.opacity=0;setTimeout(()=>{$("#hero-img").src=src(HERO[h]);$("#hero-cap").textContent=cap(HERO[h]);$("#hero-img").style.opacity=1},180)}
+pol.onclick=nextHero;pol.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();nextHero()}};
+
+/* wall + lightbox */
+SETS.forEach(([id,c],i)=>{const b=document.createElement("button");b.type="button";b.className="pol"+(i>=12?" more":"");
+  b.innerHTML=`<img src="${src(id)}" alt="Nail set: ${c}" width="800" height="1000"><span>${c}</span>`;b.onclick=()=>openLb(id);$("#wall").appendChild(b)});
+const mb=document.createElement("button");mb.type="button";mb.className="more-btn";mb.textContent=`See all ${SETS.length} sets`;mb.onclick=()=>{document.body.classList.add("all");mb.remove()};$("#wall").after(mb);
+let cur;const lb=$("#lb");
+function openLb(id){cur=id;$("#lb-img").src=src(id);$("#lb-img").alt="Nail set: "+cap(id);$("#lb-cap").textContent=cap(id);$("#lb-count").textContent=`${SETS.findIndex(s=>s[0]===id)+1} / ${SETS.length}`;if(!lb.open)lb.showModal()}
+function browseSet(step){openLb(SETS[(SETS.findIndex(s=>s[0]===cur)+step+SETS.length)%SETS.length][0])}
+$("#lb-prev").onclick=()=>browseSet(-1);$("#lb-next").onclick=()=>browseSet(1);
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();browseSet(e.key==="ArrowRight"?1:-1)}});
+let swipeStart;$("#lb-img").addEventListener("touchstart",e=>swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY},{passive:true});
+$("#lb-img").addEventListener("touchend",e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))browseSet(dx<0?1:-1);swipeStart=null},{passive:true});
+$("#lb-close").onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
+$("#lb-want").onclick=()=>{lb.close();$("#f-idea").value=`Like your "${cap(cur)}" set`;$("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
+
+/* closet */
+$("#rack").innerHTML=OUTFITS.map(([id,l],i)=>`<button type="button" class="hanger" data-id="${id}" aria-pressed="${i===0}"><img src="/cartoon/outfit-${id}.jpg" alt="" width="419" height="700"><span>${l}</span></button>`).join("");
+$("#rack").onclick=e=>{const b=e.target.closest(".hanger");if(!b)return;$("#rack").querySelectorAll(".hanger").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const o=OUTFITS.find(x=>x[0]===b.dataset.id);$("#outfit-big").src=`/cartoon/outfit-${o[0]}.jpg`;$("#outfit-big").alt=`Cartoon Claire, ${o[1].toLowerCase()} outfit`};
+
+/* movie + pay */
+$("#strip").innerHTML=MOVIE.map(([f,t,d],i)=>`<figure class="frame"><img src="/cartoon/c-${f}.jpg" alt="Storyboard frame ${i+1}: ${t}" width="1400" height="788"><p><b>${i+1}. ${t}.</b> ${d}</p></figure>`).join("");
+$("#pay-list").innerHTML=PAY.map(([t,d])=>`<div><b>${t}</b><br>${d}</div>`).join("")+`<p class="safe">Payments go to a Venmo business profile run by Claire's dad. Please pay only after he confirms your set.</p>`;
+/* menu cards */
+const MENU={press:["set-15","A full set of 10 press-ons, painted by me and sized to your nails. Wear them to the dance, pop them off after."],
+  gelx:["set-07","Soft gel tips that look like real long nails. Done in person."],
+  ext:["set-10","The full long-nail look, built on your own nails. Done in person."]};
+$("#menu-cards").innerHTML=TYPES.map(t=>`<article class="mcard"><div class="mphoto"><img src="${src(MENU[t.id][0])}" alt="" width="800" height="1000" loading="lazy"><span>one of Claire's sets</span></div>
+  <h3>${t.label}</h3><p>${MENU[t.id][1]}</p><ul class="prices"><li><b>$${t.p.short}</b>Short</li><li><b>$${t.p.medium}</b>Medium</li><li><b>$${t.p.long}</b>Long</li></ul>
+  <button class="btn pink" type="button" data-type="${t.id}">Ask for ${t.short}</button></article>`).join("");
+$("#menu-cards").onclick=e=>{const b=e.target.closest("[data-type]");if(!b)return;$("#f-set").value=b.dataset.type;$("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
+/* layout per look: same pieces, different order */
+const LOOK=document.documentElement.dataset.look||"bubblegum";
+const ORDER={bubblegum:["hero","menu","sets","how","studio","meet","movie","ask"],
+  cherry:["menu","sets","how","studio","meet","movie","ask"],
+  lilac:["heromeet","sets","menu","studio","how","movie","meet","ask"]}[LOOK];
+const MAIN=document.querySelector("main");
+["hero","heromeet","menu","sets","studio","how","meet","movie","ask"].forEach(id=>{if(!ORDER.includes(id))document.getElementById(id).hidden=true});
+ORDER.forEach(id=>MAIN.appendChild(document.getElementById(id)));
+const FIRST=document.getElementById(ORDER[0]);
+/* hero photo rotates by itself */
+if(LOOK==="bubblegum"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(!document.hidden)nextHero()},3400);
+
+
+/* form */
+/* requests go to Claire's email (FormSubmit). Swap FORM_TO for the private alias once activated. */
+const FORM_TO="clairewitt17@icloud.com";
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(!f.phone.value.trim()){f.phone.focus();return}
+  if(f._honey&&f._honey.value)return;
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent="Sending...";$("#send-err").hidden=true;
+  const setLabel=f.set.options[f.set.selectedIndex].text;
+  const data={"Name":f.name.value.trim(),"Phone":f.phone.value.trim(),"What they want":setLabel,"When":f.when.value.trim()||"not said","Colors or ideas":f.idea.value.trim()||"not said",
+    "Website look":(document.documentElement.dataset.look||"bubblegum"),
+    _subject:`New Sets by Claire request from ${f.name.value.trim()}`,_template:"table",_captcha:"false"};
+  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),15000);
+  try{const r=await fetch(`https://formsubmit.co/ajax/${FORM_TO}`,{signal:ac.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
+    $("#done").style.display="flex";f.querySelectorAll("input,select,textarea").forEach(x=>{if(x.name!=="set")x.value=""});btn.textContent="Sent!";
+  clearTimeout(tm);
+  }catch(err){clearTimeout(tm);
+    const body=Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
+    $("#send-mail").href=`mailto:${FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    $("#send-err").hidden=false;btn.disabled=false;btn.textContent="Try again";console.warn("send failed",err)}});
+
+/* sticky bar after the hero */
+const bar=$("#bar");new IntersectionObserver(([en])=>bar.classList.toggle("show",!en.isIntersecting&&!askVisible)).observe(FIRST);
+let askVisible=false;new IntersectionObserver(([en])=>{askVisible=en.isIntersecting;if(askVisible)bar.classList.remove("show")}).observe($("#ask"));
 </script>
+<link rel="stylesheet" href="/d/polish.css">
+<script src="/d/studio.js"></script>
 </body>
 </html>

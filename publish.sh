@@ -10,8 +10,10 @@ rsync -a --delete \
   --exclude 'publish.sh' --exclude 'README.md' --exclude '.DS_Store' \
   --exclude '/a/' --exclude '/b/' --exclude '/c/' \
   ../site/ ./
-# Home page = Claire's pick page (the old 3 basic mock-ups are not published here)
-cp pick/index.html index.html
+# Home page = Claire's chosen website (mock-up 1, Bubblegum). Pick page stays at /pick/, scripts at /record/.
+sed -E -e 's#\.\./(img|cartoon|brand|favicon|shots|pick|dad|record)#/\1#g' \
+       -e 's#href="polish\.css"#href="/d/polish.css"#' -e 's#src="studio\.js"#src="/d/studio.js"#' \
+       d/index.html > index.html
 git add -A
 if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
 git commit -q -m "${1:-Update site}"

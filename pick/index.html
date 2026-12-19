@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png">
+<title>Claire, pick your favorites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFF7FA;--gum:#FF6FAE;--gum-dk:#C92E74;--butter:#FFE27A;--lilac:#CDBBFF;--ink:#2A1A22;--muted:#6B5560}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5;padding-bottom:96px;
+  background-image:radial-gradient(#ffd0e4 1.4px,transparent 1.5px);background-size:30px 30px}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:18px;padding-right:18px}
+header{padding-top:26px;text-align:center}
+header img.logo{width:190px;margin:0 auto;transform:rotate(-3deg)}
+header h1{font-weight:800;font-size:clamp(34px,8vw,60px);letter-spacing:-.04em;line-height:1;margin-top:16px}
+header p{max-width:32em;margin:12px auto 0;color:var(--muted)}
+.hand{font-family:"Shantell Sans",cursive;font-weight:700}
+.how{display:inline-block;margin-top:14px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 14px;font-family:"Shantell Sans",cursive;font-weight:700;transform:rotate(-1.5deg)}
+section{padding-top:48px}
+h2{font-weight:800;font-size:clamp(26px,6vw,38px);letter-spacing:-.03em;line-height:1.05}
+h2 small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.grid.wide{grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f6f1ee}
+.card img.tall{aspect-ratio:3/4;object-fit:cover;object-position:top}
+.card img.wide{aspect-ratio:16/9}
+.card img.contain{object-fit:contain}
+.card .cap{padding:10px 12px 12px;font-size:15px;line-height:1.3;flex:1}
+.card .cap b{display:block;font-size:16px}
+.card .cap a{color:var(--gum-dk);font-weight:700}
+.heart{position:absolute;top:8px;right:8px;width:50px;height:50px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:3px 3px 0 rgba(42,26,34,.2);transition:transform .15s}
+.heart[aria-pressed="true"]{background:var(--gum);color:#fff;transform:scale(1.08)}
+.heart svg{width:24px;height:24px}
+.card.picked{box-shadow:0 0 0 4px var(--gum)}
+.script{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 18px 16px;position:relative}
+.script h3{font-weight:800;font-size:22px;padding-right:58px}
+.script .vibe{color:var(--muted);font-size:15px;margin:4px 0 10px;padding-right:58px}
+.script ol{list-style:none;display:grid;gap:10px}
+.script li{border-top:2px dashed #eadde3;padding-top:8px}
+.script li .t{font-size:12px;font-weight:800;color:var(--gum-dk);letter-spacing:.02em}
+.script li p{font-size:16px}
+.script .cue{color:var(--muted);font-style:italic;font-size:14px}
+.script .who{font-weight:800}
+.tips{background:var(--butter);border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:14px}
+.tips ol{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,247,250,.95);backdrop-filter:blur(8px);border-top:3px solid var(--ink);padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center}
+.bar span{font-weight:800}
+.bar button{background:var(--ink);color:#fff;border:0;border-radius:14px;font-weight:800;padding:14px 20px;min-height:52px;cursor:pointer;box-shadow:3px 3px 0 var(--gum)}
+.summary{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:18px}
+.summary ul{padding-left:20px;margin-top:8px}
+.summary .empty{color:var(--muted)}
+.copied{display:none;margin-top:10px;font-weight:700;color:var(--gum-dk)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img class="logo" src="../brand/logo-sticker.png" alt="Sets by Claire" width="700" height="427">
+  <h1>Claire, pick your favorites!</h1>
+  <p>Everything Jimmy's AI team made for your nail business is on this page: your site, logos, cartoon you, the movie, and the script you'd record.</p>
+  <span class="how">Tap the ♡ on everything you love. Then send your picks.</span>
+</header>
+
+<main class="wrap">
+  <section><h2>1. Your website<small>Tap a title to try it for real.</small></h2><div class="grid four" id="g-site"></div></section>
+  <section><h2>2. Your logo<small>Two AIs made these: Codex and Gemini.</small></h2><div class="grid four" id="g-logo"></div></section>
+  <section><h2>3. Cartoon you<small>Which style looks most like you?</small></h2><div class="grid four" id="g-toon"></div></section>
+  <section><h2>4. Cartoon you: outfits<small>Gemini made you six outfits. Heart the ones you like.</small></h2><div class="grid" id="g-outfit"></div></section>
+  <section><h2>5. The cast of the movie<small>Your friend Maya, your dad, and the press-on box.</small></h2><div class="grid" id="g-cast"></div></section>
+  <section><h2>6. The movie storyboard<small>"Who did your nails?" About 40 seconds, 5 scenes.</small></h2><div class="grid wide" id="g-movie"></div></section>
+  <section><h2>7. The script you'd record<small>Three ideas from Astra. More from Gemini are coming. You can change any word so it sounds like you.</small></h2><div class="grid wide" id="g-script"></div>
+    <div class="tips"><b>Recording tips (for when you pick one)</b><ol>
+      <li>Stand facing an open closet full of clothes. They soak up the echo.</li>
+      <li>Turn on Do Not Disturb. Hold the phone at mouth height, a hand-span away, a little to the side.</li>
+      <li>Read one scene at a time, with two quiet seconds before and after.</li>
+      <li>Do three takes: one normal, one a bit silly, one like you're sending Maya a voice message.</li>
+      <li>Listen back to the first one with earbuds before you do the rest.</li></ol></div>
+  </section>
+  <section id="mine"><h2>Your picks</h2><div class="summary" id="summary"></div>
+    <p class="copied" id="copied">Copied! Paste it in a text to Jimmy.</p></section>
+</main>
+<footer>Made for Claire with AI · only her family has this link</footer>
+
+<div class="bar"><span id="count">0 picked</span><button type="button" id="send">Send my picks to Jimmy</button></div>
+
+<script>
+const SITE=[["d","The new one","Design your own nails on a hand, dress up cartoon you, the movie storyboard.","../shots/d-phone.png"],
+ ["c","Link in bio","Like an Instagram link page. Polaroids of your sets.","../shots/c-phone.png"],
+ ["b","Build your set","Pick type, length and art; the price updates.","../shots/b-phone.png"],
+ ["a","The press-on card","Big bold red. Your nails on a press-on card.","../shots/a-phone.png"]];
+const LOGO=[["codex-03-handwritten-sticker","Cherry sticker (Codex)"],["codex-02-press-on-card-badge","Cherry press-on card (Codex)"],["codex-01-cherry-nail-dot","Chunky cherry, nail dot (Codex)"],
+ ["codex-04-modern-french-tip","Modern French tip (Codex)"],["03-logo-chrome-cherry-sticker","Cherry sticker (Gemini)"],["01-logo-almond-tip-dot","Nail-tip dot (Gemini)"],
+ ["02-logo-presson-card-badge","Press-on card badge (Gemini)"],["04-logo-jelly-lilac-avatar","Round lilac badge (Gemini)"],["05-logo-editorial-chrome-cherry","Chrome nail, fancy (Gemini)"],
+ ["codex-05-nail-icon-master","Icon only (Codex)"],["06-icon-favicon-french-tip","Icon only (Gemini)"]];
+const TOON=[["sticker.png","Comic sticker (Gemini)","contain"],["avatar-round.png","Round profile picture (Gemini)","contain"],
+ ["c-claire-lilac-apron.jpg","Movie style, apron (Codex)",""],["c-claire-green-hoodie-cartoon.jpg","Movie style, hoodie (Codex)",""]];
+const OUTFIT=[["g-02-claire-3d-outfit2-nail-artist-apron","Nail artist"],["g-01-claire-3d-outfit1-cozy-hoodie","Cozy hoodie"],["g-03-claire-3d-outfit3-school-day","School day"],
+ ["g-04-claire-3d-outfit4-holiday-sweater","Holiday sweater"],["g-05-claire-3d-outfit5-summer-casual","Summer"],["g-06-claire-3d-outfit6-winter-formal","Winter dance"]];
+const CAST=[["c-maya","Maya (your friend in the movie)"],["c-dad","Dad"],["c-prop","The press-on box"]];
+const MOVIE=[["c-scene-01-plain-nails","1. Plain nails","A dance is coming and Maya's nails are plain."],["c-scene-02-the-text","2. The text","You get her message and grin."],
+ ["c-scene-03-the-making","3. The making","One magic brush stroke at a time."],["c-scene-04-the-handoff","4. The handoff","You hand her the box. Dad smiles from the door."],
+ ["c-scene-05-the-dance","5. The dance","\"Who did your nails?!\""]];
+const SCRIPTS=[
+ ["astra-a","A · My favorite part","You tell the story like you're letting a friend in on a secret.",[
+  ["0–8s","Plain nails",[["c","Soft strings. Maya sighs."],["Claire","Maya's dress was ready for the dance."],["Claire","Her nails had other plans. Apparently, they were staying home."]]],
+  ["8–16s","The text",[["c","Ping!"],["Claire","She asked if I could make her press-ons."],["Claire","I typed 'sure.'"],["Claire","With eleven exclamation points."]]],
+  ["16–24s","The making",[["Claire","(softly) Last one."],["c","One brush swish, a little trail of bells."]]],
+  ["24–32s","The handoff",[["Claire","My favorite part? Watching her face when she sees them."],["c","Beat on Dad's grin."],["Claire","Okay, his too."]]],
+  ["32–40s","The dance",[["Friends","Who did your nails?!"],["Claire","(a little shy) That was me."],["Claire","Want some? Just ask me for a set."]]]]],
+ ["astra-b","B · Which finger? (Astra's favorite)","Two voices: you and a friend as Maya. Maya is very serious about a very small cow.",[
+  ["0–8s","Plain nails",[["c","Three dainty piano notes. A long sigh."],["Maya","Okay, you guys. I got a dress. I got shoes."],["Maya","(to her fingertips) What are you wearing?"]]],
+  ["8–16s","The text",[["Maya","Claire, can you make me press-ons? Lilac, like my dress?"],["Claire","Yeah!"],["Maya","And cow print?"],["Claire","Which finger?"]]],
+  ["16–24s","The making",[["c","One soft brush stroke. Sparkles."]]],
+  ["24–32s","The handoff",[["Maya","(delighted whisper) You put it on both pinkies."],["Claire","I didn't want one to get lonely."]]],
+  ["32–40s","The dance",[["Friends","Who did your nails?!"],["Maya","Claire! Look at my pinky!"],["c","One tiny moo."],["Maya","Ask her for a set!"]]]]],
+ ["astra-c","C · Pick one","Punchy, talks straight to the viewer. Works for TikTok too.",[
+  ["0–8s","Plain nails",[["Claire","Can't pick a color?"],["Claire","Maya couldn't even pick a pattern."]]],
+  ["8–16s","The text",[["Claire","She texted me, 'Cherries or cow print? Silver or lilac? Wait. Polka dots?'"],["Claire","Why pick?"]]],
+  ["16–24s","The making",[["c","Brush swish. Sparkles ring out."]]],
+  ["24–32s","The handoff",[["Claire","Five designs. One set of press-ons."],["Claire","I painted every little dot by hand."]]],
+  ["32–40s","The dance",[["Friends","Who did your nails?!"],["Claire","I did! What would you put on yours?"],["Claire","Ask me for a set."]]]]]
+];
+/* ======= */
+const $=s=>document.querySelector(s);
+const KEY="claire-picks-v1";let picks=JSON.parse(localStorage.getItem(KEY)||"{}");
+const heartSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12.3 2 8.6 2 5.6 4.4 3.4 7.2 3.4c1.9 0 3.6 1 4.8 2.6 1.2-1.6 2.9-2.6 4.8-2.6C19.6 3.4 22 5.6 22 8.6c0 3.7-3 6.9-10 12.4z" fill="currentColor"/></svg>';
+function card(id,label,img,cls,extra){return `<div class="card" data-id="${id}"><img src="${img}" alt="${label}" class="${cls||""}" loading="eager"><div class="cap"><b>${label}</b>${extra||""}</div><button type="button" class="heart" data-id="${id}" data-label="${label.replace(/"/g,"&quot;")}" aria-pressed="false" aria-label="Love: ${label.replace(/"/g,"&quot;")}">${heartSVG}</button></div>`}
+$("#g-site").innerHTML=SITE.map(([k,t,d,img])=>card("site-"+k,"Website: "+t,img,"tall",`<a href="../${k}/" target="_blank" rel="noopener">Try it →</a><br>${d}`)).join("");
+$("#g-logo").innerHTML=LOGO.map(([f,t])=>card("logo-"+f,t,`../brand/${f}.jpg`)).join("");
+$("#g-toon").innerHTML=TOON.map(([f,t,c])=>card("toon-"+f,t,`../cartoon/${f}`,c)).join("");
+$("#g-outfit").innerHTML=OUTFIT.map(([f,t])=>card("outfit-"+f,"Outfit: "+t,`../cartoon/${f}.jpg`,"wide")).join("");
+$("#g-cast").innerHTML=CAST.map(([f,t])=>card("cast-"+f,t,`../cartoon/${f}.jpg`,"wide")).join("");
+$("#g-movie").innerHTML=MOVIE.map(([f,t,d])=>card("movie-"+f,"Scene "+t,`../cartoon/${f}.jpg`,"wide",d)).join("");
+$("#g-script").innerHTML=SCRIPTS.map(([id,t,v,scenes])=>`<div class="script card" data-id="script-${id}" style="display:block"><h3>${t}</h3><p class="vibe">${v}</p><ol>${scenes.map(([tm,n,lines])=>`<li><span class="t">${tm} · ${n}</span>${lines.map(([w,l])=>w==="c"?`<p class="cue">[${l}]</p>`:`<p><span class="who">${w}:</span> "${l}"</p>`).join("")}</li>`).join("")}</ol>
+  <button type="button" class="heart" data-id="script-${id}" data-label="Script ${t}" aria-pressed="false" aria-label="Love: script ${t}">${heartSVG}</button></div>`).join("");
+function sync(){document.querySelectorAll(".heart").forEach(h=>{const on=!!picks[h.dataset.id];h.setAttribute("aria-pressed",on);h.closest(".card").classList.toggle("picked",on)});
+  const list=Object.values(picks);$("#count").textContent=list.length+" picked";
+  $("#summary").innerHTML=list.length?`<b>Claire loves:</b><ul>${list.map(l=>`<li>${l}</li>`).join("")}</ul>`:`<p class="empty">Nothing yet. Tap the ♡ on things you love.</p>`;
+  localStorage.setItem(KEY,JSON.stringify(picks))}
+document.addEventListener("click",e=>{const h=e.target.closest(".heart");if(!h)return;const id=h.dataset.id;if(picks[id])delete picks[id];else picks[id]=h.dataset.label;sync()});
+$("#send").onclick=async()=>{const list=Object.values(picks);const text="Claire's picks for Sets by Claire:\n"+(list.length?list.map(l=>"• "+l).join("\n"):"(nothing picked yet)");
+  if(navigator.share){try{await navigator.share({title:"Claire's picks",text});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text)}catch(e){}$("#copied").style.display="block";$("#mine").scrollIntoView()};
+sync();
+</script>
+</body>
+</html>

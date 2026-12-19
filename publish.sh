@@ -4,6 +4,7 @@
 # then commits and pushes. GitHub Pages updates the live site in about a minute.
 set -e
 cd "$(dirname "$0")"
+git pull -q --ff-only origin main
 rsync -a --delete \
   --exclude '.git' --exclude 'CNAME' --exclude 'robots.txt' --exclude '.nojekyll' \
   --exclude 'publish.sh' --exclude 'README.md' --exclude '.DS_Store' \

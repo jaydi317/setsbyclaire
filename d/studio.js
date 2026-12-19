@@ -178,7 +178,7 @@ function toPNG(cb){
     const logo=new Image();logo.onload=()=>{x.save();x.translate(400,975);x.rotate(-.04);x.drawImage(logo,-120,-73,240,146);x.restore();cb(c)};
     logo.onerror=()=>cb(c);logo.src="../brand/logo-sticker.png"};img.src=url;
 }
-$("#t-save").onclick=()=>toPNG(c=>c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-sets-by-claire-design.png";document.body.appendChild(a);a.click();a.remove()}));
+$("#t-save").onclick=()=>toPNG(c=>c.toBlob(async b=>{const f=new File([b],"my-sets-by-claire-design.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"My Sets by Claire design"});return}catch(e){if(e.name==="AbortError")return}}const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}));
 $("#t-go").onclick=()=>toPNG(c=>{
   $("#design-img").src=c.toDataURL("image/png");$("#design-thumb").classList.add("on");
   $("#f-set").value="press";$("#f-idea").value=summary();

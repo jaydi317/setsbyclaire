@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.png">
 <title>Sets by Claire</title>
+<meta name="description" content="Custom hand-painted nails by Claire. Press-ons, Gel X and extensions for friends and family, from $20.">
+<meta property="og:title" content="Sets by Claire">
+<meta property="og:description" content="Custom hand-painted nails for friends and family, from $20.">
+<meta property="og:image" content="https://setsbyclaire.com/img/sets/set-15.jpg">
+<meta property="og:url" content="https://setsbyclaire.com/">
 <meta name="description" content="Custom press-on nail sets, Gel X and extensions by Claire, for friends and family.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,29 +245,62 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
 .send-err{color:#B3123A;font-weight:700;margin-top:10px}
 .ghostlink{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--gum);padding:4px 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:22px}
-.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.trust li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.trust li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;box-shadow:2px 2px 0 rgba(42,26,34,.1)}
 .menu-intro{display:none}
 html[data-look=cherry] .menu-intro{display:block;margin-bottom:24px}
 html[data-look=cherry] .menu-h2{display:none}
 html[data-look=cherry] #menu{padding-top:26px}
 .menu-intro h1{font-size:clamp(44px,11vw,88px);line-height:.95}
 .menu-intro .hand{display:block;font-size:.45em;color:var(--gum-dk);transform:rotate(-2deg);margin-top:8px}
-.menu-intro .sub{font-size:19px;margin-top:22px;max-width:30em}
-.menu{display:grid;gap:16px;margin-top:20px}
+.menu-intro .sub{font-size:19px;margin-top:20px;max-width:30em}
+.menu-rule{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600;margin-top:14px;box-shadow:3px 3px 0 rgba(42,26,34,.1)}
+.menu-rule b{color:var(--gum-dk)}
+.menu{display:grid;gap:16px;margin-top:18px}
 @media (min-width:860px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mcard{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--lilac)}
 .mcard .mphoto{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f4eef0}
 .mcard .mphoto img{width:100%;height:100%;object-fit:cover}
-.mcard .mphoto span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.mcard .mphoto span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .mcard h3{font-weight:800;font-size:26px;letter-spacing:-.02em;margin-top:12px}
-.mcard p{color:var(--muted);font-size:16px;margin-top:4px;flex:1}
+.mcard p{color:var(--muted);font-size:15.5px;line-height:1.45;margin-top:5px;flex:1}
 .prices{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.prices li{border:2px solid var(--ink);border-radius:14px;text-align:center;padding:6px 4px;font-size:13px;font-weight:600;color:var(--muted)}
-.prices b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.prices li{display:flex}
+.pbtn{width:100%;background:#fff;border:2px solid var(--ink);border-radius:14px;text-align:center;padding:7px 4px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;min-height:62px;transition:transform .12s,background .15s}
+.pbtn b{display:block;font-size:23px;color:var(--ink);letter-spacing:-.02em;line-height:1.05}
+.pbtn:hover{background:#fff5fa}
+.pbtn[aria-pressed="true"]{background:var(--butter);color:var(--ink);border-style:solid!important;box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
 .mcard .btn{width:100%;min-height:52px;font-size:17px}
 html[data-look=cherry] .mcard{box-shadow:6px 6px 0 var(--gum)}
-html[data-look=cherry] .prices li{border-style:dashed}
+html[data-look=cherry] .pbtn{border-style:dashed}
+.how-cards{display:grid;gap:14px;margin-top:16px}
+@media (min-width:860px){.how-cards{grid-template-columns:1fr 1fr}}
+.hcard{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--lilac)}
+.hcard img{width:92px;height:auto;filter:drop-shadow(2px 3px 0 rgba(42,26,34,.14))}
+.hcard b{display:block;font-size:18px;line-height:1.2;margin-bottom:4px}
+.hcard p{font-size:15px;color:var(--muted);line-height:1.42}
+@media (max-width:420px){.hcard{grid-template-columns:76px 1fr;padding:12px 14px;gap:12px}.hcard img{width:76px}}
+.fg2{display:grid;gap:14px;margin-top:14px}
+.fg2>div{display:flex;flex-direction:column;justify-content:flex-end}
+.design-thumb+.fg2{margin-top:0}
+@media (min-width:520px){.fg2{grid-template-columns:1fr 1fr;gap:12px}}
+.when-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.wchip{background:#fff7fa;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:34px}
+.wchip[aria-pressed="true"]{background:var(--lilac);box-shadow:2px 2px 0 var(--ink)}
+.field-hint{font-size:13.5px;color:var(--muted);margin-top:5px}
+.field-err{color:#B3123A;font-size:14px;font-weight:700;margin-top:8px}
+.design-thumb{justify-content:space-between;padding:10px 12px;margin:0 0 14px}
+.design-thumb .dt-left{display:flex;align-items:center;gap:10px;min-width:0}
+.design-thumb .dt-left span{font-size:14.5px;line-height:1.28}
+.design-thumb .dt-left small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.design-thumb img{width:58px;height:58px;object-fit:cover;flex:none}
+.dt-clear{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer;flex:none;align-self:flex-start}
+.done{flex-direction:column;align-items:stretch;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--gum)}
+.done-top{display:flex;gap:12px;align-items:center}
+.done-top img{width:78px;height:auto;flex:none}
+.done-recap{background:var(--butter);border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font-size:14.5px;margin-top:10px}
+.done-next{font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.45;margin-top:10px;padding-left:18px}
+.done-next li+li{margin-top:4px}
 .heromeet{display:grid;gap:10px;padding-top:24px;align-items:center}
 .heromeet .hi{font-size:30px;color:var(--gum-dk);transform:rotate(-3deg);display:inline-block}
 .heromeet h1{font-size:clamp(40px,10vw,78px);line-height:.98;margin-top:6px}
@@ -275,6 +313,10 @@ html[data-look=cherry] .prices li{border-style:dashed}
 .hm-art .hm-toon{position:absolute;right:0;bottom:-20px;width:26%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
 @media (min-width:900px){.heromeet{grid-template-columns:1fr 1fr;gap:40px;padding-top:40px}.hm-art{height:480px}}
 
+.ghostbtn{margin-top:10px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:44px;box-shadow:3px 3px 0 var(--gum)}
+#form select{min-height:52px;font-size:17px}
+.outfit-close{float:right;background:#fff;border:2.5px solid var(--ink);border-radius:999px;font:inherit;font-weight:800;font-size:15px;padding:6px 16px;min-height:44px;cursor:pointer;margin:0 0 8px 10px}
+.odemo,.outfit-upload,.ghost{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;font:inherit;font-weight:800;font-size:15px;padding:8px 14px;min-height:44px;cursor:pointer;margin:4px 6px 4px 0;box-shadow:3px 3px 0 var(--lilac)}
 </style>
 </head>
 <body>
@@ -332,9 +374,10 @@ html[data-look=cherry] .prices li{border-style:dashed}
 <section class="wrap heromeet" id="heromeet">
   <div class="hm-text">
     <p class="hand hi">Hi, I'm Claire!</p>
-    <h1>I paint nails for my friends and family.</h1>
-    <p class="sub">Custom press-ons, Gel X and extensions, hand-painted and made to fit you. Sets from $20.</p>
-    <div class="cta-row"><a class="btn pink" href="#ask">Ask me for a set</a><a class="ghostlink" href="#sets">see my sets</a></div>
+    <h1>I hand-paint custom nails for friends and family.</h1>
+    <p class="sub">Reusable press-on sets you can wear out and pop off after — plus Gel X and extensions, sized to fit you. Sets from $20.</p>
+    <div class="cta-row"><a class="btn pink" href="#ask">Ask me for a set</a><a class="ghostlink" href="#sets">see all 23 sets</a></div>
+    <ul class="trust"><li>23 real sets painted by Claire</li><li>Claire's dad confirms every booking</li><li>$0 today · Venmo or cash at pickup</li></ul>
   </div>
   <div class="hm-art" aria-hidden="true">
     <img class="fan f1" src="/img/sets/set-19.jpg" alt="" width="800" height="1000">
@@ -346,23 +389,25 @@ html[data-look=cherry] .prices li{border-style:dashed}
 
 <section class="wrap" id="menu">
   <div class="menu-intro">
-    <h1>Custom nails by Claire. <span class="hand">pick your set</span></h1>
-    <p class="sub">Hand-painted for friends and family. Every set is made just for you.</p>
+    <h1>Custom nails by Claire. <span class="hand">tap a length &amp; pick your set</span></h1>
+    <p class="sub">Hand-painted for friends and family — from reusable press-on sets to Gel X and extensions. Nothing to pay until Claire's dad texts to confirm.</p>
+    <div class="cta-row"><a class="btn pink" href="#ask">Ask for a set</a><a class="ghostlink" href="#studio">or design your own</a></div>
+    <ul class="trust"><li>23 real sets painted by Claire</li><li>Claire's dad confirms every booking</li><li>$0 today · Venmo or cash at pickup</li></ul>
   </div>
   <h2 class="menu-h2">What I make</h2>
+  <p class="menu-rule"><span><b>Tap a length</b> to pick your size.</span><span>Any shape is free · <b>+$5</b> for hand-painted art, chrome or French tips. <span class="confirm">CONFIRM: prices with Claire + dad</span></span></p>
   <div class="menu" id="menu-cards"></div>
-  <p class="safe">Add $5 for nail art, chrome or a French tip. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
 </section>
 
 <div class="wrap hero" id="hero">
   <div>
-    <h1>Custom nails by Claire. <span class="hand">hand-painted, made for you</span></h1>
-    <p class="sub">Press-ons, Gel X and extensions for friends and family. Sets from <b id="from-price">$20</b>.</p>
+    <h1>Custom nails by Claire. <span class="hand">hand-painted &amp; sized for you</span></h1>
+    <p class="sub">Reusable press-ons you can wear for a weekend and pop off after — plus Gel X and extensions for friends and family. Sets from <b id="from-price">$20</b>.</p>
     <div class="cta-row">
       <a class="btn pink" href="#ask">Ask for a set</a>
       <a class="ghostlink" href="#studio">or design your own</a>
     </div>
-    <ul class="trust"><li>23 sets made so far</li><li>A parent OKs every booking</li><li>Pay with Venmo or cash</li></ul>
+    <ul class="trust"><li>23 real sets painted by Claire</li><li>Claire's dad confirms every booking</li><li>$0 today · Venmo or cash at pickup</li></ul>
   </div>
   <div class="stage">
     <span class="tape" aria-hidden="true"></span>
@@ -405,14 +450,15 @@ html[data-look=cherry] .prices li{border-style:dashed}
       <p>I've been doing nails for my friends for a while, and now I make custom press-on sets too. You pick the colors and the vibe, and I make them fit your nails exactly.</p>
       <p>My favorite part is hand-painting the little details. If a design won't hold up, I'll tell you honestly and we'll find one that will.</p>
       <p class="sig">xo, Claire <span class="confirm">CONFIRM: Claire's own words</span></p>
-      <div class="real"><img src="/img/claire.jpg" alt="Claire" width="58" height="58"><span>The real Claire. The cartoon was made for her site.</span></div>
+      <div class="real"><img src="/img/claire.jpg" alt="Claire" width="58" height="58"><span>That's the real me!</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="movie">
-  <h2>Coming soon: the movie.</h2>
-  <p class="lede">A 40-second cartoon called <b>"Who did your nails?"</b> Here's the storyboard.</p>
+  <h2>The movie: "Who did your nails?"</h2>
+  <p class="lede">Press play. A 40-second cartoon starring Claire, with her family's real voices coming soon.</p>
+  <div id="movie-mount"></div>
   <div class="film">
     <div class="head"><b>Who did your nails?</b><small>Swipe the frames</small></div>
     <div class="strip" id="strip"></div>
@@ -422,29 +468,64 @@ html[data-look=cherry] .prices li{border-style:dashed}
 <section class="wrap" id="how">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>Ask for a set</b>Pick a set you love, or design your own. Takes a minute.</li>
-    <li><b>Claire texts you back</b>To confirm your set, the price and a pick-up time. A parent OKs every booking.</li>
-    <li><b>Pick up and pay</b>Your set is ready in a few days. Pay with Venmo or cash. <span class="confirm">CONFIRM: ready time</span></li>
+    <li><b>Pick or design your set</b>Tap any photo you love, choose a length, or paint your own in the studio. Nothing to pay today.</li>
+    <li><b>Claire's dad texts to confirm</b>Every request goes to Claire's family first to confirm your design, exact price, and timing.</li>
+    <li><b>Pick up &amp; pay</b>Your hand-painted set is ready in just a few days. Pay on Venmo @setsbyclaire or with cash. <span class="confirm">CONFIRM: ready time</span></li>
   </ol>
+  <div class="how-cards">
+    <div class="hcard">
+      <img src="/brand/quarter-sizing-sticker.png" alt="Illustration of four fingers next to a quarter coin for easy nail sizing" width="540" height="427" loading="lazy">
+      <div><b>Easy press-on sizing (no extra trip!)</b><p>Once Claire's dad texts you back, snap one flat photo of 4 fingers next to a quarter (plus your thumb) so Claire can size all 10 nails to fit.</p><button type="button" class="ghostbtn" onclick="window.openQuarterSizer&&window.openQuarterSizer()">Try the quarter sizer</button></div>
+    </div>
+    <div class="hcard">
+      <img src="/brand/giftbox-sticker.png" alt="Illustration of a clear gift box with a lilac bow holding ten painted press-on nails" width="497" height="540" loading="lazy">
+      <div><b>Gift-boxed &amp; reusable</b><p>Press-on sets come mounted on a card inside a clear ribbon box — wear them for a dance or weekend, pop them off gently after, and wear them again.</p><button type="button" class="ghostbtn" onclick="window.openGiftPassModal&&window.openGiftPassModal()">Give a set as a Christmas gift</button></div>
+    </div>
+  </div>
 </section>
 
 <section class="wrap" id="ask">
   <div class="ask-grid">
     <div>
       <h2>Ask for a set</h2>
-      <p class="lede">Nothing to pay yet. Claire's dad texts you back.</p>
+      <p class="lede">Takes under a minute — nothing to pay today. Claire's dad texts you back to confirm.</p>
       <form id="form" novalidate>
-        <label for="f-name">Your first name</label><input id="f-name" name="name" autocomplete="given-name">
-        <label for="f-phone">Phone for texts (or your parent's)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel">
-        <div class="design-thumb" id="design-thumb"><img id="design-img" alt="Your nail design"><span><b>Your design is attached.</b><br><small>Claire will see exactly this.</small></span></div>
-        <label for="f-set">Which set?</label><select id="f-set" name="set"></select>
-        <label for="f-when">When do you need them?</label><input id="f-when" name="when" placeholder="This weekend, before the dance, no rush...">
-        <label for="f-idea">Colors or ideas</label><textarea id="f-idea" name="idea" rows="3" placeholder="Short almond, baby blue, little hearts"></textarea>
+        <div class="design-thumb" id="design-thumb">
+          <div class="dt-left"><img id="design-img" alt="Your selected nail set"><span><b id="design-title">Added to your request.</b><br><small id="design-sub">Claire gets the details by email. Save the picture to text her too.</small></span></div>
+          <button type="button" class="dt-clear" id="dt-clear">Change</button>
+        </div>
+        <div class="fg2">
+          <div><label for="f-name">First name</label><input id="f-name" name="name" autocomplete="given-name" placeholder="Maya"></div>
+          <div><label for="f-phone">Phone (yours or a parent's)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
+        </div>
+        <div class="fg2">
+          <div><label for="f-set">What kind of set?</label><select id="f-set" name="set"></select></div>
+          <div><label for="f-when">When do you need them?</label><input id="f-when" name="when" placeholder="No rush, or pick below"></div>
+        </div>
+        <div class="when-chips" role="group" aria-label="Quick timing options">
+          <button type="button" class="wchip" data-when="This weekend">This weekend</button>
+          <button type="button" class="wchip" data-when="For an upcoming event / dance">For an event or dance</button>
+          <button type="button" class="wchip" data-when="No rush">No rush</button>
+        </div>
+        <label for="f-idea">Colors, shape, or ideas</label>
+        <textarea id="f-idea" name="idea" rows="3" placeholder="Medium almond, milky pink with chrome tips..."></textarea>
+        <p class="field-hint">Got an inspo screenshot? Just mention it here — you can text the picture once Claire's dad messages you.</p>
+        <p class="field-err" id="field-err" role="alert" hidden></p>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <button class="btn" type="submit">Send to Claire</button>
+        <button class="btn" type="submit">Send request to Claire</button>
         <p class="send-err" id="send-err" role="alert" hidden>That didn't go through. <a id="send-mail" href="#">Email it to Claire instead</a> (your request is already filled in), or tap Try again.</p>
-        <div class="done" id="done" role="status"><img src="/cartoon/avatar-hoodie.png" alt="" width="256" height="256"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>Your request went to Claire. She'll text you soon to confirm, then you can pay on Venmo @setsbyclaire.</p></div>
-        <p class="safe">Your info only goes to Claire's family. It's never posted.</p>
+        <div class="done" id="done" role="status">
+          <div class="done-top">
+            <img src="/brand/giftbox-sticker.png" alt="" width="497" height="540">
+            <div><b class="hand" style="font-size:23px;color:var(--gum-dk)">Yay — request sent!</b><p style="font-size:15px;margin-top:2px">Claire's family has your note.</p></div>
+          </div>
+          <div class="done-recap" id="done-recap"></div>
+          <ul class="done-next">
+            <li><b>Wait for her dad's text before paying:</b> he'll confirm your design, final price, and pick-up first.</li>
+            <li><b>Ordering press-ons or have a screenshot?</b> Keep your inspo photo (or quarter-sizing pic) ready to text back!</li>
+          </ul>
+        </div>
+        <p class="safe">Your info goes straight to Claire's family and is never shared or posted.</p>
       </form>
     </div>
     <div id="pay">
@@ -491,7 +572,7 @@ const PAY=[["No Venmo?","Cash is fine. Bring it when you pick up your set."]];
 /* ===================================================================== */
 const $=s=>document.querySelector(s), src=id=>`/img/sets/${id}.jpg`, cap=id=>(SETS.find(s=>s[0]===id)||[,""])[1];
 $("#from-price").textContent="$"+Math.min(...TYPES.map(t=>t.p.short));
-$("#f-set").innerHTML=TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join("")+`<option value="unsure">Not sure yet</option>`;
+$("#f-set").innerHTML=TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join("")+`<option value="gift">Christmas gift pass</option><option value="unsure">Not sure yet</option>`;
 
 /* hero shuffle */
 let h=0;const pol=$("#hero-pol");
@@ -501,7 +582,7 @@ pol.onclick=nextHero;pol.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preven
 
 /* wall + lightbox */
 SETS.forEach(([id,c],i)=>{const b=document.createElement("button");b.type="button";b.className="pol"+(i>=12?" more":"");
-  b.innerHTML=`<img src="${src(id)}" alt="Nail set: ${c}" width="800" height="1000"><span>${c}</span>`;b.onclick=()=>openLb(id);$("#wall").appendChild(b)});
+  b.innerHTML=`<img src="${src(id)}" alt="Nail set: ${c}" width="800" height="1000"${i>3?' loading="lazy"':''}><span>${c}</span>`;b.onclick=()=>openLb(id);$("#wall").appendChild(b)});
 const mb=document.createElement("button");mb.type="button";mb.className="more-btn";mb.textContent=`See all ${SETS.length} sets`;mb.onclick=()=>{document.body.classList.add("all");mb.remove()};$("#wall").after(mb);
 let cur;const lb=$("#lb");
 function openLb(id){cur=id;$("#lb-img").src=src(id);$("#lb-img").alt="Nail set: "+cap(id);$("#lb-cap").textContent=cap(id);$("#lb-count").textContent=`${SETS.findIndex(s=>s[0]===id)+1} / ${SETS.length}`;if(!lb.open)lb.showModal()}
@@ -511,24 +592,51 @@ lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
 let swipeStart;$("#lb-img").addEventListener("touchstart",e=>swipeStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY},{passive:true});
 $("#lb-img").addEventListener("touchend",e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))browseSet(dx<0?1:-1);swipeStart=null},{passive:true});
 $("#lb-close").onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
-$("#lb-want").onclick=()=>{lb.close();$("#f-idea").value=`Like your "${cap(cur)}" set`;$("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
+function pinThumb(imgSrc,title,sub){
+  $("#design-img").src=imgSrc;$("#design-title").textContent=title;$("#design-sub").textContent=sub;$("#design-thumb").classList.add("on");
+}
+$("#dt-clear").onclick=()=>{$("#design-thumb").classList.remove("on");$("#design-title").textContent="Added to your request.";$("#design-sub").textContent="Claire gets the details by email. Save the picture to text her too."};
+$("#t-go").addEventListener("click",()=>{$("#design-title").textContent="Your custom studio design is attached.";$("#design-sub").textContent="Claire will see your exact colors, shape & art."});
+$("#lb-want").onclick=()=>{const c=cap(cur);lb.close();pinThumb(src(cur),`Inspired by "${c}"`,"Real set by Claire · edit details below if you'd like");
+  $("#f-idea").value=`Like your "${c}" set`;$("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
 
 /* closet */
-$("#rack").innerHTML=OUTFITS.map(([id,l],i)=>`<button type="button" class="hanger" data-id="${id}" aria-pressed="${i===0}"><img src="/cartoon/outfit-${id}.jpg" alt="" width="419" height="700"><span>${l}</span></button>`).join("");
+$("#rack").innerHTML=OUTFITS.map(([id,l],i)=>`<button type="button" class="hanger" data-id="${id}" aria-pressed="${i===0}"><img src="/cartoon/outfit-${id}.jpg" alt="" width="419" height="700" loading="lazy"><span>${l}</span></button>`).join("");
 $("#rack").onclick=e=>{const b=e.target.closest(".hanger");if(!b)return;$("#rack").querySelectorAll(".hanger").forEach(x=>x.setAttribute("aria-pressed",x===b));
   const o=OUTFITS.find(x=>x[0]===b.dataset.id);$("#outfit-big").src=`/cartoon/outfit-${o[0]}.jpg`;$("#outfit-big").alt=`Cartoon Claire, ${o[1].toLowerCase()} outfit`};
 
 /* movie + pay */
-$("#strip").innerHTML=MOVIE.map(([f,t,d],i)=>`<figure class="frame"><img src="/cartoon/c-${f}.jpg" alt="Storyboard frame ${i+1}: ${t}" width="1400" height="788"><p><b>${i+1}. ${t}.</b> ${d}</p></figure>`).join("");
+$("#strip").innerHTML=MOVIE.map(([f,t,d],i)=>`<figure class="frame"><img src="/cartoon/c-${f}.jpg" alt="Storyboard frame ${i+1}: ${t}" width="1400" height="788" loading="lazy"><p><b>${i+1}. ${t}.</b> ${d}</p></figure>`).join("");
 $("#pay-list").innerHTML=PAY.map(([t,d])=>`<div><b>${t}</b><br>${d}</div>`).join("")+`<p class="safe">Payments go to a Venmo business profile run by Claire's dad. Please pay only after he confirms your set.</p>`;
 /* menu cards */
-const MENU={press:["set-15","A full set of 10 press-ons, painted by me and sized to your nails. Wear them to the dance, pop them off after."],
-  gelx:["set-07","Soft gel tips that look like real long nails. Done in person."],
-  ext:["set-10","The full long-nail look, built on your own nails. Done in person."]};
-$("#menu-cards").innerHTML=TYPES.map(t=>`<article class="mcard"><div class="mphoto"><img src="${src(MENU[t.id][0])}" alt="" width="800" height="1000" loading="lazy"><span>one of Claire's sets</span></div>
-  <h3>${t.label}</h3><p>${MENU[t.id][1]}</p><ul class="prices"><li><b>$${t.p.short}</b>Short</li><li><b>$${t.p.medium}</b>Medium</li><li><b>$${t.p.long}</b>Long</li></ul>
-  <button class="btn pink" type="button" data-type="${t.id}">Ask for ${t.short}</button></article>`).join("");
-$("#menu-cards").onclick=e=>{const b=e.target.closest("[data-type]");if(!b)return;$("#f-set").value=b.dataset.type;$("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
+const MENU={press:["set-15","10 hand-painted nails sized to fit each finger. Wear them for a dance or weekend, pop them off gently after, and reuse them."],
+  gelx:["set-07","Soft-gel full-cover tips cured under a lamp for a smooth, natural long-nail look. Done in person."],
+  ext:["set-10","Custom-built extra length sculpted on your own nails for the full salon-length look. Done in person."]};
+const pickedLen={};
+const LEN_NAMES={short:"Short",medium:"Medium",long:"Long"};
+$("#menu-cards").innerHTML=TYPES.map(t=>`<article class="mcard" data-card="${t.id}"><div class="mphoto"><img src="${src(MENU[t.id][0])}" alt="" width="800" height="1000" loading="lazy"><span>painted by Claire</span></div>
+  <h3>${t.label}</h3><p>${MENU[t.id][1]}</p><ul class="prices">${["short","medium","long"].map(k=>`<li><button type="button" class="pbtn" data-type="${t.id}" data-len="${k}" aria-pressed="false"><b>$${t.p[k]}</b>${LEN_NAMES[k]}</button></li>`).join("")}</ul>
+  <button class="btn pink" type="button" data-order="${t.id}">Ask for ${t.short}</button></article>`).join("");
+$("#menu-cards").onclick=e=>{
+  const pb=e.target.closest(".pbtn");
+  if(pb){
+    const tid=pb.dataset.type,lk=pb.dataset.len,t=TYPES.find(x=>x.id===tid),card=pb.closest(".mcard");
+    pickedLen[tid]=lk;
+    card.querySelectorAll(".pbtn").forEach(x=>x.setAttribute("aria-pressed",String(x===pb)));
+    card.querySelector("[data-order]").textContent=`Ask for ${LEN_NAMES[lk].toLowerCase()} ${t.short} · $${t.p[lk]}`;
+    return;
+  }
+  const b=e.target.closest("[data-order]");if(!b)return;
+  const tid=b.dataset.order,t=TYPES.find(x=>x.id===tid),lk=pickedLen[tid];
+  $("#f-set").value=tid;
+  if(lk){
+    const amt=t.p[lk],ln=LEN_NAMES[lk];
+    pinThumb(src(MENU[tid][0]),`${ln} ${t.label} ($${amt} base)`,`+$5 if adding art, chrome or French tips`);
+    if(!$("#f-idea").value.trim()||/^(Short|Medium|Long) (custom press-ons|Gel X|extensions)/i.test($("#f-idea").value.trim()))
+      $("#f-idea").value=`${ln} ${t.short} ($${amt} base)`;
+  }
+  $("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400);
+};
 /* layout per look: same pieces, different order */
 const LOOK=document.documentElement.dataset.look||"bubblegum";
 const ORDER={bubblegum:["hero","menu","sets","how","studio","meet","movie","ask"],
@@ -543,21 +651,31 @@ if(LOOK==="bubblegum"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)s
 
 
 /* form */
+document.querySelectorAll(".wchip").forEach(ch=>ch.onclick=()=>{
+  const same=ch.getAttribute("aria-pressed")==="true";
+  document.querySelectorAll(".wchip").forEach(x=>x.setAttribute("aria-pressed",String(!same&&x===ch)));
+  $("#f-when").value=same?"":ch.dataset.when;
+});
+$("#f-when").addEventListener("input",()=>document.querySelectorAll(".wchip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.when===$("#f-when").value.trim()))));
 /* requests go to Claire's email (FormSubmit). Swap FORM_TO for the private alias once activated. */
 const FORM_TO="clairewitt17@icloud.com";
-$("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(!f.phone.value.trim()){f.phone.focus();return}
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,fe=$("#field-err");fe.hidden=true;
+  if(!f.name.value.trim()){fe.textContent="Please add a first name so Claire's dad knows who to text back.";fe.hidden=false;f.name.focus();return}
+  if(!f.phone.value.trim()){fe.textContent="Please add a mobile number for confirmation texts (yours or a parent's).";fe.hidden=false;f.phone.focus();return}
   if(f._honey&&f._honey.value)return;
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent="Sending...";$("#send-err").hidden=true;
+  const nm=f.name.value.trim(),ph=f.phone.value.trim(),wh=f.when.value.trim()||"not said",idTxt=f.idea.value.trim()||"not said";
   const setLabel=f.set.options[f.set.selectedIndex].text;
-  const data={"Name":f.name.value.trim(),"Phone":f.phone.value.trim(),"What they want":setLabel,"When":f.when.value.trim()||"not said","Colors or ideas":f.idea.value.trim()||"not said",
+  const data={"Name":nm,"Phone":ph,"What they want":setLabel,"When":wh,"Colors or ideas":idTxt,
     "Website look":(document.documentElement.dataset.look||"bubblegum"),
-    _subject:`New Sets by Claire request from ${f.name.value.trim()}`,_template:"table",_captcha:"false"};
+    _subject:`New Sets by Claire request from ${nm}`,_template:"table",_captcha:"false"};
   const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),15000);
   try{const r=await fetch(`https://formsubmit.co/ajax/${FORM_TO}`,{signal:ac.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
-    $("#done").style.display="flex";f.querySelectorAll("input,select,textarea").forEach(x=>{if(x.name!=="set")x.value=""});btn.textContent="Sent!";
-  clearTimeout(tm);
+    $("#done-recap").textContent=`Sent for ${nm} (${ph}): ${setLabel}${wh!=="not said"?" · "+wh:""}${idTxt!=="not said"?" — "+idTxt:""}`;
+    $("#design-thumb").classList.remove("on");$("#done").style.display="flex";f.querySelectorAll("input,select,textarea").forEach(x=>{if(x.name!=="set")x.value=""});
+    document.querySelectorAll(".wchip").forEach(x=>x.setAttribute("aria-pressed","false"));btn.textContent="Sent!";clearTimeout(tm);
   }catch(err){clearTimeout(tm);
     const body=Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
     $("#send-mail").href=`mailto:${FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
@@ -569,5 +687,13 @@ let askVisible=false;new IntersectionObserver(([en])=>{askVisible=en.isIntersect
 </script>
 <link rel="stylesheet" href="/d/polish.css">
 <script src="/d/studio.js"></script>
+<script>
+window.pinClaireThumb=window.pinClaireThumb||(typeof pinThumb==="function"?pinThumb:null);
+window.syncClaireSetPills=function(v){const sel=document.getElementById("f-set");if(sel&&[...sel.options].some(o=>o.value===v))sel.value=v};
+</script>
+<script src="/d/magic.js"></script>
+<script>
+if(window.mountClaireMovie){window.mountClaireMovie(document.getElementById("movie-mount"));if(document.querySelector("#movie-mount .cinema-card"))document.querySelector("#movie .film").hidden=true}
+</script>
 </body>
 </html>

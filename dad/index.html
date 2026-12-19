@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png">
+<title>Claire's Venmo: 10-minute setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFF7FA;--gum:#FF6FAE;--gum-dk:#C92E74;--butter:#FFE27A;--lilac:#CDBBFF;--ink:#2A1A22;--muted:#6B5560;--ok:#1E7A4C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.5}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:24px 18px 60px}
+.logo{width:150px;transform:rotate(-3deg)}
+h1{font-weight:800;font-size:clamp(32px,8vw,46px);line-height:1;letter-spacing:-.035em;margin-top:16px}
+.lede{margin-top:12px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.facts div{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px;text-align:center;font-size:14px;color:var(--muted)}
+.facts b{display:block;font-size:22px;color:var(--ink)}
+h2{font-weight:800;font-size:26px;letter-spacing:-.02em;margin-top:34px}
+.why{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:16px 18px;margin-top:12px}
+.why li{margin-left:20px;margin-top:6px}
+.steps{list-style:none;display:grid;gap:12px;margin-top:14px;counter-reset:s}
+.step{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 16px 16px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.step.done{background:#EAF7EF;border-color:var(--ok)}
+.check{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;cursor:pointer;font-weight:800;font-size:20px;display:grid;place-items:center}
+.step.done .check{background:var(--ok);border-color:var(--ok);color:#fff}
+.step b{display:block;font-size:19px}
+.step p{margin-top:4px}
+.path{display:inline-block;background:var(--butter);border-radius:8px;padding:1px 8px;font-weight:700;font-size:16px}
+.step ul{margin:6px 0 0 20px}
+.step small{display:block;color:var(--muted);font-size:15px;margin-top:6px}
+.dl{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.dl a{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff6fa;border:2px dashed var(--gum);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;width:140px}
+.dl img{width:100px;height:100px;object-fit:contain}
+.progress{position:sticky;top:0;z-index:5;background:rgba(255,247,250,.95);backdrop-filter:blur(6px);padding:10px 0;margin-top:10px}
+.bar{height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.bar i{display:block;height:100%;width:0;background:var(--gum);transition:width .3s}
+.progress span{font-weight:700;font-size:15px}
+.send{background:var(--ink);color:#fff;border-radius:18px;padding:18px;margin-top:26px}
+.send h2{margin-top:0;color:#fff}
+.send p{margin-top:8px;color:#f2e4ea}
+.warn{background:#fff;border:2.5px solid var(--ink);border-left:10px solid var(--gum);border-radius:14px;padding:14px 16px;margin-top:12px}
+.faq details{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:12px 16px;margin-top:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:8px}
+footer{margin-top:36px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="../brand/logo-sticker.png" alt="Sets by Claire" width="700" height="427">
+  <h1>Mark, here's how to set up Claire's Venmo.</h1>
+  <p class="lede">About 10 minutes on your iPhone. It's a free "business profile" added to your own Venmo, so friends and family can pay for Claire's nail sets by scanning a code.</p>
+
+  <div class="facts">
+    <div><b>Free</b>to set up, no monthly fee</div>
+    <div><b>58¢</b>fee on a $25 set</div>
+    <div><b>10 min</b>if your Venmo is set up</div>
+  </div>
+
+  <h2>Why a business profile?</h2>
+  <div class="why"><ul>
+    <li>Venmo's rules don't allow selling things through regular "friends" payments, and those payments have no purchase protection.</li>
+    <li>A teen Venmo account can't take payments for things she sells, so it has to be under your account.</li>
+    <li>The business profile is free, sits inside the Venmo you already have, and gives you a QR code plus a link for her website.</li>
+  </ul></div>
+
+  <div class="progress"><span id="ptext">0 of 6 done</span><div class="bar"><i id="pbar"></i></div></div>
+
+  <ol class="steps" id="steps">
+    <li class="step"><button class="check" type="button" aria-label="Mark step 1 done">1</button><div>
+      <b>Check your Venmo is ready</b>
+      <p>Open Venmo on your iPhone. Make sure your identity is verified and a bank is linked:</p>
+      <p><span class="path">Me → Settings → Identity verification</span> and <span class="path">Banks and cards</span></p>
+      <small>No Venmo yet? Download it from the App Store and sign up first (about 10 more minutes).</small></div></li>
+
+    <li class="step"><button class="check" type="button" aria-label="Mark step 2 done">2</button><div>
+      <b>Start the business profile</b>
+      <p>Go to the <span class="path">Me</span> tab, tap your name or <span class="path">Personal</span> at the top, then tap <span class="path">Create a business profile</span>.</p>
+      <small>Can't find it? In Venmo, go to Settings → Get help and search "business profile".</small></div></li>
+
+    <li class="step"><button class="check" type="button" aria-label="Mark step 3 done">3</button><div>
+      <b>Fill in the details</b>
+      <ul>
+        <li><b style="display:inline;font-size:inherit">Business name:</b> Sets by Claire</li>
+        <li><b style="display:inline;font-size:inherit">Type:</b> sole proprietor or individual seller (not a registered company)</li>
+        <li><b style="display:inline;font-size:inherit">Category:</b> beauty or nails (whatever is closest)</li>
+        <li><b style="display:inline;font-size:inherit">Username:</b> something like <b style="display:inline;font-size:inherit">@SetsByClaire</b> if it's free</li>
+        <li><b style="display:inline;font-size:inherit">Profile picture:</b> save one of these to your phone (tap, then press and hold → Save):</li>
+      </ul>
+      <div class="dl">
+        <a href="../brand/codex-02-press-on-card-badge.jpg" download="sets-by-claire-profile.jpg"><img src="../brand/codex-02-press-on-card-badge.jpg" alt="">Profile picture</a>
+        <a href="../brand/logo-sticker.png" download="sets-by-claire-logo.png"><img src="../brand/logo-sticker.png" alt="">Logo</a>
+      </div>
+      <small>Use only Claire's first name. No address or school.</small></div></li>
+
+    <li class="step"><button class="check" type="button" aria-label="Mark step 4 done">4</button><div>
+      <b>Tap Publish</b>
+      <p>Your business link is now <b style="display:inline;font-size:inherit">venmo.com/u/</b><i>your-username</i>.</p></div></li>
+
+    <li class="step"><button class="check" type="button" aria-label="Mark step 5 done">5</button><div>
+      <b>Save the QR code</b>
+      <p>While you're switched to the business profile, open the QR code screen and save the image to your Photos. (Print one later for Claire's table.)</p></div></li>
+
+    <li class="step"><button class="check" type="button" aria-label="Mark step 6 done">6</button><div>
+      <b>Test it with $1</b>
+      <p>Have someone in the family scan the QR code and pay $1. Check it shows up in the business profile, then refund it.</p>
+      <small>Optional: in the business profile settings, turn on <b style="display:inline;font-size:inherit">Tap to Pay on iPhone</b> so your phone can take a card or Apple Pay from anyone without Venmo.</small></div></li>
+  </ol>
+
+  <div class="send">
+    <h2>Last step: text Jimmy two things</h2>
+    <p>1. Your business link (venmo.com/u/…)<br>2. A screenshot of the QR code</p>
+    <p>We'll put a "Pay with Venmo" button and the code on Claire's website.</p>
+  </div>
+
+  <h2>Good to know</h2>
+  <div class="faq">
+    <details><summary>Where does the money go?</summary><p>Into the business profile's balance in your Venmo. You can transfer it to your bank, or pass it on to Claire.</p></details>
+    <details><summary>What does it cost?</summary><p>1.9% + 10¢ per payment (58¢ on a $25 set). Tap to Pay with a card costs a little more. No monthly fee.</p></details>
+    <details><summary>What if someone needs a refund?</summary><p>Refund it from the business profile. Venmo keeps its small fee.</p></details>
+    <details><summary>Who can log in?</summary><p>Only you. It's part of your Venmo account, so payment notifications come to your phone.</p></details>
+    <details><summary>Taxes?</summary><p>For occasional sets for friends and family this is usually small, but ask your tax preparer if sales grow. Venmo may send tax forms for business-profile payments above certain amounts.</p></details>
+  </div>
+  <div class="warn">Fees are from Venmo's own pages as of December 19, 2026, and can change. Venmo's buttons sometimes move; if a step looks different, search Venmo's help for "business profile".</div>
+
+  <footer>Made for Claire's family by Jimmy · only people with this link can see it</footer>
+</div>
+<script>
+const KEY="claire-venmo-steps";const done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));const steps=[...document.querySelectorAll(".step")];
+function sync(){steps.forEach((s,i)=>{const on=done.has(i);s.classList.toggle("done",on);const c=s.querySelector(".check");c.textContent=on?"✓":String(i+1);c.setAttribute("aria-pressed",on)});
+  document.getElementById("ptext").textContent=done.size===steps.length?"All done! Now text Jimmy 🎉":`${done.size} of ${steps.length} done`;
+  document.getElementById("pbar").style.width=(done.size/steps.length*100)+"%";localStorage.setItem(KEY,JSON.stringify([...done]))}
+steps.forEach((s,i)=>s.querySelector(".check").onclick=()=>{done.has(i)?done.delete(i):done.add(i);sync()});sync();
+</script>
+</body>
+</html>

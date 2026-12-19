@@ -441,7 +441,7 @@ html[data-look=cherry] .prices li{border-style:dashed}
         <label for="f-idea">Colors or ideas</label><textarea id="f-idea" name="idea" rows="3" placeholder="Short almond, baby blue, little hearts"></textarea>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn" type="submit">Send to Claire</button>
-        <p class="send-err" id="send-err" role="alert" hidden>That didn't send. Please check your connection and try again.</p>
+        <p class="send-err" id="send-err" role="alert" hidden>That didn't go through. <a id="send-mail" href="#">Email it to Claire instead</a> (your request is already filled in), or tap Try again.</p>
         <div class="done" id="done" role="status"><img src="../cartoon/sticker.png" alt="" width="511" height="700"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>Your request went to Claire. She'll text you soon to confirm, then you can pay on Venmo @setsbyclaire.</p></div>
         <p class="safe">Your info only goes to Claire's family. It's never posted.</p>
       </form>
@@ -546,11 +546,16 @@ $("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.targ
   const data={"Name":f.name.value.trim(),"Phone":f.phone.value.trim(),"What they want":setLabel,"When":f.when.value.trim()||"not said","Colors or ideas":f.idea.value.trim()||"not said",
     "Website look":(document.documentElement.dataset.look||"bubblegum"),
     _subject:`New Sets by Claire request from ${f.name.value.trim()}`,_template:"table",_captcha:"false"};
-  try{const r=await fetch(`https://formsubmit.co/ajax/${FORM_TO}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),15000);
+  try{const r=await fetch(`https://formsubmit.co/ajax/${FORM_TO}`,{signal:ac.signal,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
     $("#done").style.display="flex";f.querySelectorAll("input,select,textarea").forEach(x=>{if(x.name!=="set")x.value=""});btn.textContent="Sent!";
-  }catch(err){$("#send-err").hidden=false;btn.disabled=false;btn.textContent="Send to Claire";console.warn("send failed",err)}});
+  clearTimeout(tm);
+  }catch(err){clearTimeout(tm);
+    const body=Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
+    $("#send-mail").href=`mailto:${FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    $("#send-err").hidden=false;btn.disabled=false;btn.textContent="Try again";console.warn("send failed",err)}});
 
 /* sticky bar after the hero */
 const bar=$("#bar");new IntersectionObserver(([en])=>bar.classList.toggle("show",!en.isIntersecting&&!askVisible)).observe(FIRST);

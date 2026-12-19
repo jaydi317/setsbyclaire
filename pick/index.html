@@ -73,6 +73,7 @@ dialog.lb button{background:var(--ink);color:#fff;border:0;border-radius:12px;pa
 .wv .script ol li p{font-size:15px}
 .shot{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;margin-top:14px}
 .shot ul{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+.jimmy-pick{background:#fff6c7;border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-weight:700}
 .flow span{background:var(--lilac);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px}
 .flow i{font-style:normal;font-size:22px}
@@ -103,6 +104,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
       <li>Listen back to the first one with earbuds before you do the rest.</li></ol></div>
   </section>
   <section><h2>8. Your welcome video<small>The real you, filmed on a phone. It plays at the end of whichever cartoon movie you pick.</small></h2>
+  <p class="jimmy-pick"><b>Uncle Jimmy's pick:</b> cartoon script <b>A · My favorite part</b>, then welcome video <b>G · Hi, I'm Claire</b>, joined into one video of about 70 seconds. You and your dad can still pick different ones.</p>
   <div class="flow"><span>Cartoon movie (40 sec)</span><i>+</i><span>You say hi and show your nails (30 sec)</span><i>=</i><span>Your website video</span></div>
   <div class="wv" id="g-welcome"></div>
   <div class="shot"><b>How to film it (10 minutes)</b><ul>
@@ -131,7 +133,7 @@ const TOON=[["sticker.png","Comic sticker (Gemini)","contain"],["avatar-round.pn
  ["c-claire-lilac-apron.jpg","Movie style, apron (Codex)",""],["c-claire-green-hoodie-cartoon.jpg","Movie style, hoodie (Codex)",""]];
 const OUTFIT=[["g-02-claire-3d-outfit2-nail-artist-apron","Nail artist"],["g-01-claire-3d-outfit1-cozy-hoodie","Cozy hoodie"],["g-03-claire-3d-outfit3-school-day","School day"],
  ["g-04-claire-3d-outfit4-holiday-sweater","Holiday sweater"],["g-05-claire-3d-outfit5-summer-casual","Summer"],["g-06-claire-3d-outfit6-winter-formal","Winter dance"]];
-const CAST=[["c-maya","Maya, your friend in the movie"],["c-dad","Your dad"],["c-prop","The press-on box"]];
+const CAST=[["c-maya","Maya, your friend in the movie"],["c-dad","Your dad (he gets a line!)"],["c-prop","The press-on box"]];
 const MOVIE=[["c-scene-01-plain-nails","1. Plain nails","A dance is coming and Maya's nails are plain."],["c-scene-02-the-text","2. The text","You get her message and grin."],
  ["c-scene-03-the-making","3. The making","One magic brush stroke at a time."],["c-scene-04-the-handoff","4. The handoff","You hand her the box. Dad smiles from the door."],
  ["c-scene-05-the-dance","5. The dance","\"Who did your nails?!\""]];
@@ -140,7 +142,7 @@ const SCRIPTS=[
   ["0–8s","Plain nails",[["c","Soft strings. Maya sighs."],["Claire","Maya's dress was ready for the dance."],["Claire","Her nails had other plans. Apparently, they were staying home."]]],
   ["8–16s","The text",[["c","Ping!"],["Claire","She asked if I could make her press-ons."],["Claire","I typed 'sure.'"],["Claire","With eleven exclamation points."]]],
   ["16–24s","The making",[["Claire","(softly) Last one."],["c","One brush swish, a little trail of bells."]]],
-  ["24–32s","The handoff",[["Claire","My favorite part? Watching her face when she sees them."],["c","Beat on Dad's grin."],["Claire","Okay, his too."]]],
+  ["24–32s","The handoff",[["Claire","My favorite part? Watching her face when she sees them."],["c","Dad leans in the doorway and wiggles his plain fingers."],["Dad","So... do you do dads?"],["Claire","(not even looking up) Nope."]]],
   ["32–40s","The dance",[["Friends","Who did your nails?!"],["Claire","(a little shy) That was me."],["Claire","Want some? Just ask me for a set."]]]]],
  ["astra-b","B · Which finger? (Astra's favorite)","Two voices: you and a friend as Maya. Maya is very serious about a very small cow.",[
   ["0–8s","Plain nails",[["c","Three dainty piano notes. A long sigh."],["Maya","Okay, you guys. I got a dress. I got shoes."],["Maya","(to her fingertips) What are you wearing?"]]],
@@ -180,7 +182,7 @@ const WELCOME=[
   ["Line 3","Press-ons",[["c","Open the box, show the nails close up."],["Claire","Press-ons: a full set painted by me, sized to your nails. Wear them to the dance, pop them off after."]]],
   ["Line 4","Gel X",[["c","Show a Gel X hand."],["Claire","Gel X: soft gel tips that look like real long nails."]]],
   ["Line 5","Extensions",[["c","Show an extensions hand."],["Claire","And extensions, when you want the full look."]]],
-  ["Line 6","How to order",[["Claire","Pick a set from my photos, or design your own right on my website. Tap 'Request a set,' my dad texts you, and I start painting."]]],
+  ["Line 6","How to order",[["Claire","Pick a set from my photos, or design your own right on my website. Tap 'Ask for a set,' I text you back, and I start painting."]]],
   ["Line 7","Goodbye",[["c","Wave with your nails."],["Claire","Can't wait to make yours!"]]]]],
  ["w-short","H · The 15-second hi","Short and punchy. Easiest to film.",[
   ["Line 1","Hello",[["c","Fan out a few press-ons toward the camera."],["Claire","Hi, I'm Claire! Every one of these is hand-painted by me."]]],

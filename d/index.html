@@ -44,9 +44,9 @@ h2{font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1;letter-spacing:-
 @media (min-width:900px){.logo{width:200px}}
 .top a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--gum)}
 .hero{display:grid;gap:8px;padding-top:26px;padding-bottom:10px;align-items:center}
-.hero h2{font-weight:800;font-size:clamp(44px,12vw,92px);line-height:.9;letter-spacing:-.05em}
-.hero h2 .hand{display:block;font-size:.5em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-3deg);margin:10px 0 0 4px;line-height:1.1}
-.hero p.sub{font-size:19px;margin-top:16px;max-width:26em}
+.hero h1{font-weight:800;font-size:clamp(44px,12vw,92px);line-height:.9;letter-spacing:-.05em}
+.hero h1 .hand{display:block;font-size:.5em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-3deg);margin:10px 0 0 4px;line-height:1.1}
+.hero p.sub{font-size:19px;margin-top:24px;max-width:26em}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
 .cta-row small{color:var(--muted);font-size:15px}
 .stage{position:relative;margin:26px auto 30px;width:min(86vw,440px)}
@@ -212,12 +212,12 @@ body.review .confirm{display:inline-block}
   .ask-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
 }
 #studio{padding-top:22px}
-#studio h1.big+.lede{margin-top:22px}
-@media (min-width:900px){#studio h1.big{font-size:76px}}
+#studio .big+.lede{margin-top:22px}
+@media (min-width:900px){#studio .big{font-size:64px}}
 .review-btn{display:none!important}
 body.has-review .review-btn{display:block!important}
-#studio h1.big{font-weight:800;font-size:clamp(40px,10.5vw,84px);line-height:.92;letter-spacing:-.05em}
-#studio h1.big .hand{display:block;font-size:.48em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-2deg);margin:10px 0 0 4px;line-height:1.1}
+#studio .big{font-weight:800;font-size:clamp(34px,9vw,64px);line-height:.95;letter-spacing:-.05em}
+#studio .big .hand{display:block;font-size:.48em;letter-spacing:0;color:var(--gum-dk);transform:rotate(-2deg);margin:10px 0 0 4px;line-height:1.1}
 .handbox{position:relative}
 .demo-tag{display:none;position:absolute;top:12px;left:12px;z-index:2;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;color:var(--gum-dk)}
 #studio.demo .demo-tag{display:inline-flex;animation:blink 1.4s ease-in-out infinite}
@@ -235,6 +235,46 @@ html[data-look=lilac]{--paper:#F6F2FF;--gum:#8F6BF2;--gum-dk:#5E3CCB;--butter:#C
 html[data-look=lilac] body{background-image:radial-gradient(#d8ccfb 1.6px,transparent 1.7px),radial-gradient(#bdeedb 1.6px,transparent 1.7px)}
 html[data-look=lilac] h1,html[data-look=lilac] h2{font-family:"Fraunces",serif;font-weight:800;letter-spacing:-.03em}
 html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff 0,#f1ecff 60%,#e2d8ff 100%)}
+/* ---------- layouts ---------- */
+[hidden]{display:none!important}
+.send-err{color:#B3123A;font-weight:700;margin-top:10px}
+.ghostlink{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--gum);padding:4px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:22px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.trust li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.menu-intro{display:none}
+html[data-look=cherry] .menu-intro{display:block;margin-bottom:24px}
+html[data-look=cherry] .menu-h2{display:none}
+html[data-look=cherry] #menu{padding-top:26px}
+.menu-intro h1{font-size:clamp(44px,11vw,88px);line-height:.95}
+.menu-intro .hand{display:block;font-size:.45em;color:var(--gum-dk);transform:rotate(-2deg);margin-top:8px}
+.menu-intro .sub{font-size:19px;margin-top:22px;max-width:30em}
+.menu{display:grid;gap:16px;margin-top:20px}
+@media (min-width:860px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--lilac)}
+.mcard .mphoto{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f4eef0}
+.mcard .mphoto img{width:100%;height:100%;object-fit:cover}
+.mcard .mphoto span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.mcard h3{font-weight:800;font-size:26px;letter-spacing:-.02em;margin-top:12px}
+.mcard p{color:var(--muted);font-size:16px;margin-top:4px;flex:1}
+.prices{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.prices li{border:2px solid var(--ink);border-radius:14px;text-align:center;padding:6px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.prices b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.mcard .btn{width:100%;min-height:52px;font-size:17px}
+html[data-look=cherry] .mcard{box-shadow:6px 6px 0 var(--gum)}
+html[data-look=cherry] .prices li{border-style:dashed}
+.heromeet{display:grid;gap:10px;padding-top:24px;align-items:center}
+.heromeet .hi{font-size:30px;color:var(--gum-dk);transform:rotate(-3deg);display:inline-block}
+.heromeet h1{font-size:clamp(40px,10vw,78px);line-height:.98;margin-top:6px}
+.heromeet .sub{font-size:19px;margin-top:16px;max-width:28em}
+.hm-art{position:relative;height:380px;margin-top:10px}
+.hm-art .fan{position:absolute;width:44%;border:8px solid #fff;border-bottom-width:26px;box-shadow:0 10px 24px rgba(37,27,58,.18);border-radius:4px}
+.hm-art .f1{left:2%;top:30px;transform:rotate(-10deg)}
+.hm-art .f2{left:28%;top:0;transform:rotate(2deg)}
+.hm-art .f3{left:54%;top:36px;transform:rotate(11deg)}
+.hm-art .hm-toon{position:absolute;right:-4%;bottom:-10px;width:40%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+@media (min-width:900px){.heromeet{grid-template-columns:1fr 1fr;gap:40px;padding-top:40px}.hm-art{height:480px}}
+
 </style>
 </head>
 <body>
@@ -248,7 +288,7 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
 
 <main>
 <section class="wrap" id="studio">
-  <h1 class="big">Design your nails. <span class="hand">Claire paints them for real.</span></h1>
+  <h2 class="big">Can't decide? Design your own. <span class="hand">Claire paints it for real.</span></h2>
   <p class="lede">Watch the hand paint itself, then tap any nail and make it yours. Love it? Send it to Claire and she'll make the set by hand. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
   <div class="studio">
     <div class="handbox"><span class="demo-tag">● Painting live</span>
@@ -289,14 +329,40 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
   </div>
 </section>
 
+<section class="wrap heromeet" id="heromeet">
+  <div class="hm-text">
+    <p class="hand hi">Hi, I'm Claire!</p>
+    <h1>I paint nails for my friends and family.</h1>
+    <p class="sub">Custom press-ons, Gel X and extensions, hand-painted and made to fit you. Sets from $20.</p>
+    <div class="cta-row"><a class="btn pink" href="#ask">Ask me for a set</a><a class="ghostlink" href="#sets">see my sets</a></div>
+  </div>
+  <div class="hm-art" aria-hidden="true">
+    <img class="fan f1" src="../img/sets/set-19.jpg" alt="" width="800" height="1000">
+    <img class="fan f2" src="../img/sets/set-07.jpg" alt="" width="800" height="1000">
+    <img class="fan f3" src="../img/sets/set-15.jpg" alt="" width="800" height="1000">
+    <img class="hm-toon" src="../cartoon/sticker.png" alt="" width="511" height="700">
+  </div>
+</section>
+
+<section class="wrap" id="menu">
+  <div class="menu-intro">
+    <h1>Custom nails by Claire. <span class="hand">pick your set</span></h1>
+    <p class="sub">Hand-painted for friends and family. Every set is made just for you.</p>
+  </div>
+  <h2 class="menu-h2">What I make</h2>
+  <div class="menu" id="menu-cards"></div>
+  <p class="safe">Add $5 for nail art, chrome or a French tip. <span class="confirm">CONFIRM: prices with Claire + dad</span></p>
+</section>
+
 <div class="wrap hero" id="hero">
   <div>
-    <h2>Nails you'll show everyone. <span class="hand">made by Claire, for you</span></h2>
-    <p class="sub">Custom press-on sets, Gel X and extensions for friends and family. Pick a look, see the price, and Claire makes it just for you.</p>
+    <h1>Custom nails by Claire. <span class="hand">hand-painted, made for you</span></h1>
+    <p class="sub">Press-ons, Gel X and extensions for friends and family. Sets from <b id="from-price">$20</b>.</p>
     <div class="cta-row">
-      <a class="btn pink" href="#sets">See all her sets</a>
-      <small>Sets from <b id="from-price">$20</b>. A parent confirms every booking.</small>
+      <a class="btn pink" href="#ask">Ask for a set</a>
+      <a class="ghostlink" href="#studio">or design your own</a>
     </div>
+    <ul class="trust"><li>23 sets made so far</li><li>A parent OKs every booking</li><li>Pay with Venmo or cash</li></ul>
   </div>
   <div class="stage">
     <span class="tape" aria-hidden="true"></span>
@@ -305,7 +371,7 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
       <figcaption id="hero-cap">cow print and cherry red</figcaption>
     </figure>
     <img class="mascot" src="../cartoon/sticker.png" alt="Cartoon Claire holding a nail brush" width="511" height="700">
-    <p class="bubble">Tap the photo to see another set!</p>
+    <p class="bubble">I painted every one of these!</p>
   </div>
 </div>
 
@@ -355,9 +421,9 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
 <section class="wrap" id="how">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>Ask for a set</b>Pick your look below. Takes a minute.</li>
-    <li><b>Claire's dad texts you</b>To confirm the price and a pick-up time. <span class="confirm">CONFIRM: dad's text number</span></li>
-    <li><b>Pick up and pay</b>Your set is ready in a few days. Pay by card or cash. <span class="confirm">CONFIRM: ready time</span></li>
+    <li><b>Ask for a set</b>Pick a set you love, or design your own. Takes a minute.</li>
+    <li><b>Claire texts you back</b>To confirm your set, the price and a pick-up time. A parent OKs every booking.</li>
+    <li><b>Pick up and pay</b>Your set is ready in a few days. Pay with Venmo or cash. <span class="confirm">CONFIRM: ready time</span></li>
   </ol>
 </section>
 
@@ -373,8 +439,10 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
         <label for="f-set">Which set?</label><select id="f-set" name="set"></select>
         <label for="f-when">When do you need them?</label><input id="f-when" name="when" placeholder="This weekend, before the dance, no rush...">
         <label for="f-idea">Colors or ideas</label><textarea id="f-idea" name="idea" rows="3" placeholder="Short almond, baby blue, little hearts"></textarea>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn" type="submit">Send to Claire</button>
-        <div class="done" id="done" role="status"><img src="../cartoon/sticker.png" alt="" width="511" height="700"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>My dad will text you soon to confirm. Then you can pay on Venmo @setsbyclaire.<br><small>(Demo: at launch this goes to Claire's dad. Nothing was sent.)</small></p></div>
+        <p class="send-err" id="send-err" role="alert" hidden>That didn't send. Please check your connection and try again.</p>
+        <div class="done" id="done" role="status"><img src="../cartoon/sticker.png" alt="" width="511" height="700"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>Your request went to Claire. She'll text you soon to confirm, then you can pay on Venmo @setsbyclaire.</p></div>
         <p class="safe">Your info only goes to Claire's family. It's never posted.</p>
       </form>
     </div>
@@ -447,12 +515,45 @@ $("#rack").onclick=e=>{const b=e.target.closest(".hanger");if(!b)return;$("#rack
 /* movie + pay */
 $("#strip").innerHTML=MOVIE.map(([f,t,d],i)=>`<figure class="frame"><img src="../cartoon/c-${f}.jpg" alt="Storyboard frame ${i+1}: ${t}" width="1400" height="788"><p><b>${i+1}. ${t}.</b> ${d}</p></figure>`).join("");
 $("#pay-list").innerHTML=PAY.map(([t,d])=>`<div><b>${t}</b><br>${d}</div>`).join("")+`<p class="safe">Payments go to a Venmo business profile run by Claire's dad. Please pay only after he confirms your set.</p>`;
+/* menu cards */
+const MENU={press:["set-15","A full set of 10 press-ons, painted by me and sized to your nails. Wear them to the dance, pop them off after."],
+  gelx:["set-07","Soft gel tips that look like real long nails. Done in person."],
+  ext:["set-10","The full long-nail look, built on your own nails. Done in person."]};
+$("#menu-cards").innerHTML=TYPES.map(t=>`<article class="mcard"><div class="mphoto"><img src="${src(MENU[t.id][0])}" alt="" width="800" height="1000" loading="lazy"><span>one of Claire's sets</span></div>
+  <h3>${t.label}</h3><p>${MENU[t.id][1]}</p><ul class="prices"><li><b>$${t.p.short}</b>Short</li><li><b>$${t.p.medium}</b>Medium</li><li><b>$${t.p.long}</b>Long</li></ul>
+  <button class="btn pink" type="button" data-type="${t.id}">Ask for ${t.short}</button></article>`).join("");
+$("#menu-cards").onclick=e=>{const b=e.target.closest("[data-type]");if(!b)return;$("#f-set").value=b.dataset.type;$("#ask").scrollIntoView();setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
+/* layout per look: same pieces, different order */
+const LOOK=document.documentElement.dataset.look||"bubblegum";
+const ORDER={bubblegum:["hero","menu","sets","how","studio","meet","movie","ask"],
+  cherry:["menu","sets","how","studio","meet","movie","ask"],
+  lilac:["heromeet","sets","menu","studio","how","movie","meet","ask"]}[LOOK];
+const MAIN=document.querySelector("main");
+["hero","heromeet","menu","sets","studio","how","meet","movie","ask"].forEach(id=>{if(!ORDER.includes(id))document.getElementById(id).hidden=true});
+ORDER.forEach(id=>MAIN.appendChild(document.getElementById(id)));
+const FIRST=document.getElementById(ORDER[0]);
+/* hero photo rotates by itself */
+if(LOOK==="bubblegum"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(!document.hidden)nextHero()},3400);
+
 
 /* form */
-$("#form").addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(!f.phone.value.trim()){f.phone.focus();return}$("#done").style.display="flex"});
+/* requests go to Claire's email (FormSubmit). Swap FORM_TO for the private alias once activated. */
+const FORM_TO="clairewitt17@icloud.com";
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(!f.phone.value.trim()){f.phone.focus();return}
+  if(f._honey&&f._honey.value)return;
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent="Sending...";$("#send-err").hidden=true;
+  const setLabel=f.set.options[f.set.selectedIndex].text;
+  const data={"Name":f.name.value.trim(),"Phone":f.phone.value.trim(),"What they want":setLabel,"When":f.when.value.trim()||"not said","Colors or ideas":f.idea.value.trim()||"not said",
+    "Website look":(document.documentElement.dataset.look||"bubblegum"),
+    _subject:`New Sets by Claire request from ${f.name.value.trim()}`,_template:"table",_captcha:"false"};
+  try{const r=await fetch(`https://formsubmit.co/ajax/${FORM_TO}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
+    $("#done").style.display="flex";f.querySelectorAll("input,select,textarea").forEach(x=>{if(x.name!=="set")x.value=""});btn.textContent="Sent!";
+  }catch(err){$("#send-err").hidden=false;btn.disabled=false;btn.textContent="Send to Claire";console.warn("send failed",err)}});
 
 /* sticky bar after the hero */
-const bar=$("#bar");new IntersectionObserver(([en])=>bar.classList.toggle("show",!en.isIntersecting&&!askVisible)).observe($("#studio"));
+const bar=$("#bar");new IntersectionObserver(([en])=>bar.classList.toggle("show",!en.isIntersecting&&!askVisible)).observe(FIRST);
 let askVisible=false;new IntersectionObserver(([en])=>{askVisible=en.isIntersecting;if(askVisible)bar.classList.remove("show")}).observe($("#ask"));
 </script>
 <script src="studio.js"></script>

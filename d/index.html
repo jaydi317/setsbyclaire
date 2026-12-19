@@ -170,6 +170,12 @@ textarea{resize:vertical}
 form .btn{width:100%;margin-top:18px}
 .done img{width:90px;flex:none}.done{gap:12px;align-items:center;display:none;background:var(--butter);border:2.5px solid var(--ink);border-radius:12px;padding:12px;margin-top:14px;font-weight:600}
 .safe{font-size:14px;color:var(--muted);margin-top:12px}
+.venmo{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin-top:14px;box-shadow:5px 5px 0 var(--lilac)}
+.venmo img{width:120px;border-radius:10px}
+.venmo b{font-size:20px;letter-spacing:-.02em}
+.venmo p{font-size:15px;color:var(--muted);margin:4px 0 10px}
+.btn.vbtn{background:#008CFF;box-shadow:4px 4px 0 var(--ink);min-height:50px;padding:12px 20px;font-size:17px}
+@media (min-width:900px){.venmo{grid-template-columns:150px 1fr}.venmo img{width:150px}}
 .pay{display:grid;gap:12px;margin-top:20px;max-width:640px}
 .pay div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px}
 .pay b{font-size:18px}
@@ -368,12 +374,17 @@ html[data-look=lilac] .handbox{background:radial-gradient(circle at 50% 40%,#fff
         <label for="f-when">When do you need them?</label><input id="f-when" name="when" placeholder="This weekend, before the dance, no rush...">
         <label for="f-idea">Colors or ideas</label><textarea id="f-idea" name="idea" rows="3" placeholder="Short almond, baby blue, little hearts"></textarea>
         <button class="btn" type="submit">Send to Claire</button>
-        <div class="done" id="done" role="status"><img src="../cartoon/sticker.png" alt="" width="511" height="700"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>My dad will text you soon to confirm. <br><small>(Demo: at launch this goes to Claire's dad. Nothing was sent.)</small></p></div>
+        <div class="done" id="done" role="status"><img src="../cartoon/sticker.png" alt="" width="511" height="700"><p><b class="hand" style="font-size:22px">Yay, got it!</b><br>My dad will text you soon to confirm. Then you can pay on Venmo @setsbyclaire.<br><small>(Demo: at launch this goes to Claire's dad. Nothing was sent.)</small></p></div>
         <p class="safe">Your info only goes to Claire's family. It's never posted.</p>
       </form>
     </div>
     <div id="pay">
       <h2 style="margin-top:8px">How to pay</h2>
+      <div class="venmo">
+        <img src="../brand/venmo-qr.png" alt="QR code for Sets By Claire on Venmo" width="740" height="740">
+        <div><b>Venmo: @setsbyclaire</b><p>Once Claire's dad confirms your set, scan the code with your phone camera or tap the button.</p>
+          <a class="btn vbtn" href="https://venmo.com/u/setsbyclaire" target="_blank" rel="noopener">Pay on Venmo</a></div>
+      </div>
       <div class="pay" id="pay-list"></div>
     </div>
   </div>
@@ -407,8 +418,7 @@ const MOVIE=[["scene-01-plain-nails","Plain nails","A big dance is coming and Ma
  ["scene-03-the-making","The making","A little magic, one nail at a time."],
  ["scene-04-the-handoff","The handoff","The set, in a box with a bow. Dad waves from the door."],
  ["scene-05-the-dance","The dance","\"Who did your nails?!\""]];
-const PAY=[["Venmo","Once your set is confirmed, scan Claire's Venmo code or tap the link her dad texts you."],["Card or Apple Pay","No Venmo? Claire's dad can take a card or Apple Pay on his phone at pick-up."],
- ["Cash","Bring it when you pick up your set."]];
+const PAY=[["No Venmo?","Cash is fine. Bring it when you pick up your set."]];
 /* ===================================================================== */
 const $=s=>document.querySelector(s), src=id=>`../img/sets/${id}.jpg`, cap=id=>(SETS.find(s=>s[0]===id)||[,""])[1];
 $("#from-price").textContent="$"+Math.min(...TYPES.map(t=>t.p.short));
@@ -436,7 +446,7 @@ $("#rack").onclick=e=>{const b=e.target.closest(".hanger");if(!b)return;$("#rack
 
 /* movie + pay */
 $("#strip").innerHTML=MOVIE.map(([f,t,d],i)=>`<figure class="frame"><img src="../cartoon/c-${f}.jpg" alt="Storyboard frame ${i+1}: ${t}" width="1400" height="788"><p><b>${i+1}. ${t}.</b> ${d}</p></figure>`).join("");
-$("#pay-list").innerHTML=PAY.map(([t,d])=>`<div><b>${t}</b><br>${d}</div>`).join("")+`<p class="safe">Payment is set up and run by Claire's dad. <span class="confirm">CONFIRM: dad sets up a free Venmo business profile</span></p>`;
+$("#pay-list").innerHTML=PAY.map(([t,d])=>`<div><b>${t}</b><br>${d}</div>`).join("")+`<p class="safe">Payments go to a Venmo business profile run by Claire's dad. Please pay only after he confirms your set.</p>`;
 
 /* form */
 $("#form").addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(!f.phone.value.trim()){f.phone.focus();return}$("#done").style.display="flex"});

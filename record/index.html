@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recording day · Sets by Claire</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFF7FA;--gum:#FF6FAE;--gum-dk:#C92E74;--butter:#FFE27A;--lilac:#CDBBFF;--mint:#BDEEDB;--sky:#BFE3FF;--ink:#2A1A22;--muted:#6B5560}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.5;padding-bottom:40px;
+  background-image:radial-gradient(#f3d6e4 1.2px,transparent 1.3px);background-size:22px 22px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 8px}
+header img{width:130px;height:auto;display:block}
+h1{font-weight:800;font-size:clamp(38px,9vw,64px);letter-spacing:-.04em;line-height:1;margin-top:14px}
+.hand{font-family:"Shantell Sans",cursive;font-weight:700}
+.lede{font-size:19px;margin-top:12px;color:var(--muted)}
+h2{font-weight:800;font-size:clamp(28px,6.5vw,40px);letter-spacing:-.03em;line-height:1.05;margin-top:40px}
+h2 small{display:block;font-weight:600;font-size:17px;letter-spacing:0;color:var(--muted);margin-top:6px}
+.who{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0;margin-top:18px;border-bottom:3px solid var(--ink)}
+.who p{font-weight:700;font-size:15px;margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:3px solid var(--ink);border-radius:999px;background:#fff;padding:8px 14px;font-weight:800;font-size:16px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tips{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 18px;margin-top:20px}
+.tips ol{padding-left:22px;display:grid;gap:6px}
+.tips b{font-weight:800}
+.scene{margin-top:22px}
+.scene h3{font-weight:800;font-size:20px;display:flex;align-items:baseline;gap:10px}
+.scene h3 span{font-size:14px;font-weight:600;color:var(--muted)}
+.line{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin-top:10px;transition:opacity .2s}
+.line .n{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800}
+.line .sp{font-weight:800;font-size:15px;display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin-bottom:4px}
+.line .t{font-size:22px;line-height:1.35;font-weight:600}
+.line .dir{display:block;font-family:"Shantell Sans",cursive;font-size:16px;color:var(--gum-dk);font-weight:500}
+.s-claire .n,.s-claire .sp{background:var(--gum);color:#fff}
+.s-maya .n,.s-maya .sp{background:var(--lilac)}
+.s-dad .n,.s-dad .sp{background:var(--sky)}
+.s-all .n,.s-all .sp{background:var(--butter)}
+.action{font-family:"Shantell Sans",cursive;color:var(--muted);font-size:16px;margin:10px 0 0 4px}
+body.f-claire .line:not(.s-claire):not(.s-all),body.f-maya .line:not(.s-maya):not(.s-all),body.f-dad .line:not(.s-dad):not(.s-all){opacity:.35}
+body.f-claire .line:not(.s-claire):not(.s-all) .t,body.f-maya .line:not(.s-maya):not(.s-all) .t,body.f-dad .line:not(.s-dad):not(.s-all) .t{font-size:17px}
+body.f-claire .line:not(.s-claire):not(.s-all)::after,body.f-maya .line:not(.s-maya):not(.s-all)::after,body.f-dad .line:not(.s-dad):not(.s-all)::after{content:"cue";grid-column:2;font-size:13px;font-weight:700;color:var(--muted)}
+.send{background:var(--butter);border:3px solid var(--ink);border-radius:20px;padding:16px 18px;margin-top:36px;font-size:18px}
+footer{margin-top:30px;font-size:14px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../brand/logo-sticker.png" alt="Sets by Claire" width="700" height="427">
+  <h1>Recording day! <span class="hand" style="display:block;font-size:.45em;color:var(--gum-dk);margin-top:8px">three voices, one movie</span></h1>
+  <p class="lede">Part 1 is the cartoon movie: just your voices, no camera. Part 2 is Claire's welcome video, filmed on a phone. Every line has a number so Uncle Jimmy knows where it goes.</p>
+</header>
+
+<div class="who">
+  <p>Who's reading? Tap your name and your lines light up.</p>
+  <div class="tabs" role="group" aria-label="Show lines for">
+    <button type="button" data-f="" aria-pressed="true">Everyone</button>
+    <button type="button" data-f="claire" aria-pressed="false">Claire</button>
+    <button type="button" data-f="maya" aria-pressed="false">Maya (her sister)</button>
+    <button type="button" data-f="dad" aria-pressed="false">Dad</button>
+  </div>
+</div>
+
+<div class="tips">
+  <b>How to record (2 minutes to set up)</b>
+  <ol>
+    <li>Find a quiet room with soft stuff around (a bedroom or a closet is perfect). TV off.</li>
+    <li>Open <b>Voice Memos</b> on an iPhone. Hold it about a hand's width from your mouth.</li>
+    <li>Say the number first: "Line 4, take 1." Pause, then read the line.</li>
+    <li>Do each line 3 ways: normal, a little bigger, and one just for fun.</li>
+    <li>Leave a quiet second before and after each one. Mistakes are fine, just say the number again.</li>
+  </ol>
+</div>
+
+<h2>Part 1: The cartoon movie<small>"My favorite part" · about 40 seconds · voices only</small></h2>
+<div id="movie"></div>
+
+<h2>Part 2: Claire's welcome video<small>"Hi, I'm Claire" · about 30 seconds · film on a phone</small></h2>
+<div class="tips">
+  <b>Filming tips</b>
+  <ol>
+    <li>Hold the phone <b>sideways</b>, at eye level (lean it on a stack of books).</li>
+    <li>Face a window so the light is on you. A plain wall behind you.</li>
+    <li>Have your press-ons, a Gel X hand and an extensions hand ready to show.</li>
+    <li>It's OK to do it one line at a time. Smile before you start talking.</li>
+  </ol>
+</div>
+<div id="welcome"></div>
+
+<div class="send"><b>When you're done:</b> text or AirDrop all the recordings to Uncle Jimmy. Don't pick the best ones; send them all and he'll choose.</div>
+<footer>Sets by Claire · recording script</footer>
+</div>
+
+<script>
+/* speaker keys: claire, maya, dad, all. "a" = action note (not spoken) */
+const MOVIE=[
+ ["Plain nails","0–8 s",[["a","Soft music. Maya sighs at her plain nails."],["claire","Maya's dress was ready for the dance.","like you're telling a friend a secret"],["claire","Her nails had other plans. Apparently, they were staying home.","dry and funny"]]],
+ ["The text","8–16 s",[["a","Ping! A text comes in."],["claire","She asked if I could make her press-ons."],["claire","I typed 'sure.'"],["claire","With eleven exclamation points.","proud of it"]]],
+ ["The making","16–24 s",[["claire","Last one.","softly, painting the last nail"],["a","One brush swish and a little sparkle sound."]]],
+ ["The handoff","24–32 s",[["maya","Claire. These are SO cute.","opening the box, gasp first"],["claire","My favorite part? Watching her face when she sees them."],["a","Dad leans in the doorway and wiggles his plain fingers."],["dad","So... do you do dads?","hopeful, totally serious"],["claire","Nope.","not even looking up, deadpan"]]],
+ ["The dance","32–40 s",[["all","Who did your nails?!","everyone shouts it together, record 3 times"],["maya","Her!","pointing, proud"],["claire","That was me.","a little shy"],["claire","Want some? Just ask me for a set.","big smile"]]]];
+const WELCOME=[
+ ["Hello","",[["a","Hold up a press-on set and smile."],["claire","Hi! I'm Claire. Welcome to Sets by Claire."]]],
+ ["What I do","",[["claire","I make nails for friends and family. Here's what I do."]]],
+ ["Press-ons","",[["a","Open the box and show the nails up close."],["claire","Press-ons: a full set painted by me, sized to your nails. Wear them to the dance, pop them off after."]]],
+ ["Gel X","",[["a","Show a Gel X hand."],["claire","Gel X: soft gel tips that look like real long nails."]]],
+ ["Extensions","",[["a","Show an extensions hand."],["claire","And extensions, when you want the full look."]]],
+ ["How to order","",[["claire","Pick a set from my photos, or design your own right on my website. Tap 'Ask for a set,' I text you back, and I start painting."]]],
+ ["Goodbye","",[["a","Wave with your nails."],["claire","Can't wait to make yours!"]]]];
+const NAME={claire:"Claire",maya:"Maya",dad:"Dad",all:"Everyone"};
+let n=0;
+function render(el,scenes){el.innerHTML=scenes.map(([title,time,lines])=>`<div class="scene"><h3>${title}${time?` <span>${time}</span>`:""}</h3>`+
+  lines.map(([who,text,dir])=>who==="a"?`<p class="action">(${text})</p>`:
+   `<div class="line s-${who}"><span class="n">${++n}</span><div><span class="sp">${NAME[who]}</span>${dir?`<span class="dir">${dir}</span>`:""}<div class="t">${text}</div></div></div>`).join("")+`</div>`).join("")}
+render(document.getElementById("movie"),MOVIE);render(document.getElementById("welcome"),WELCOME);
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.body.className=b.dataset.f?"f-"+b.dataset.f:""};
+</script>
+</body>
+</html>

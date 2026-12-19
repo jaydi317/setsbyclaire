@@ -1,0 +1,18 @@
+/* User-triggered photo viewer: transitions.dev modal timing, no scroll reveals. */
+:root{--modal-open-dur:250ms;--modal-scale:.96;--modal-ease:cubic-bezier(.22,1,.36,1)}
+#lb{margin:auto;max-height:calc(100dvh - 28px);overflow:auto;padding:14px;width:min(92vw,560px)}
+#lb[open]{animation:photo-open var(--modal-open-dur) var(--modal-ease)}
+@keyframes photo-open{from{opacity:0;transform:scale(var(--modal-scale))}to{opacity:1;transform:scale(1)}}
+#lb img{height:min(55dvh,560px);aspect-ratio:auto;object-fit:contain;background:var(--paper);touch-action:pan-y}
+.lb-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.lb-nav .x{min-width:48px;min-height:44px;font-size:22px;background:var(--paper)}
+#lb-count{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+body:has(#lb[open]){overflow:hidden}
+.studio-history{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.studio-history button{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700}
+.studio-history button:disabled{opacity:.4;cursor:default}
+.studio-history small{flex:1;min-width:130px;font-size:13px;color:var(--muted)}
+.sw,.swatches.small .sw{width:44px;height:44px}
+.chip.sm{min-height:44px}
+#hand .nail[aria-pressed=true] .ring{stroke:var(--gum-dk);stroke-width:3;stroke-dasharray:5 4}
+@media(prefers-reduced-motion:reduce){#lb[open]{animation:none!important}}

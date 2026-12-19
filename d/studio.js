@@ -22,6 +22,19 @@ const F=[{cx:118,top:172,bot:330,w:56,r:-12},{cx:176,top:98,bot:320,w:62,r:-4},{
 
 const nail=()=>({color:"#F6D5DC",art:"none",accent:"#FFFFFF",french:false,finish:"gloss"});
 const S={skin:"#EBC3A2",shape:"almond",len:"medium",mode:"all",sel:2,nails:[0,1,2,3,4].map(nail),tab:"color"};
+const EMPTY=JSON.stringify(S),history=[],STORAGE="claire-nail-design-v1";
+let engaged=false,previous=JSON.stringify(S),restoring=false;
+const historyBar=document.createElement("div");historyBar.className="studio-history";
+historyBar.innerHTML='<button type="button" id="studio-undo" disabled>Undo</button><button type="button" id="studio-reset">Start fresh</button><small id="studio-saved" role="status">Your design stays on this device.</small>';
+$(".tools").prepend(historyBar);
+function remember(){
+  const next=JSON.stringify(S);
+  if(engaged&&next!==previous&&!restoring){history.push(previous);if(history.length>30)history.shift()}
+  previous=next;$("#studio-undo").disabled=!history.length;
+  if(engaged){try{localStorage.setItem(STORAGE,next);$("#studio-saved").textContent="Design saved on this device."}catch{$("#studio-saved").textContent="Use Save picture to keep your design."}}
+}
+$("#studio-undo").onclick=()=>{if(!history.length)return;restoring=true;Object.assign(S,JSON.parse(history.pop()));render();restoring=false;tip("Back one step. Keep creating!")};
+$("#studio-reset").onclick=()=>{Object.assign(S,JSON.parse(EMPTY));render();tip("A fresh canvas. Make it yours!")};
 
 const PRESETS=[
  ["Cow print + cherry",()=>({shape:"almond",len:"medium",nails:[
@@ -72,8 +85,11 @@ function render(){
   const ext=LENGTHS.find(l=>l[0]===S.len)[2];
   const skinLine="rgba(70,35,20,.28)";
   let defs=`<linearGradient id="chromeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+  defs+=`<linearGradient id="skinShade" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#422617" stop-opacity=".16"/><stop offset=".26" stop-color="#fff" stop-opacity=".17"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#422617" stop-opacity=".15"/></linearGradient>`;
   const handParts=`<rect x="88" y="250" width="250" height="290" rx="88"/>`+F.map(f=>`<g transform="rotate(${f.r} ${f.cx} ${f.bot})">${fingerShape(f)}</g>`).join("");
   let body=`<g fill="${skinLine}" stroke="${skinLine}" stroke-width="7" stroke-linejoin="round">${handParts}</g><g fill="${S.skin}">${handParts}</g>`;
+  defs+=`<mask id="handSilhouette"><g fill="#fff">${handParts}</g></mask>`;
+  body+=`<rect width="460" height="550" fill="url(#skinShade)" mask="url(#handSilhouette)"/>`;
   // knuckle creases
   body+=F.slice(0,4).map(f=>{const y=f.top+(f.bot-f.top)*.5;return `<g transform="rotate(${f.r} ${f.cx} ${f.bot})"><path d="M${f.cx-f.w*.2},${y} Q${f.cx},${y+5} ${f.cx+f.w*.2},${y}" stroke="${skinLine}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`}).join("");
   let nails="";
@@ -86,7 +102,8 @@ function render(){
     const shine=n.finish==="matte"?"":`<path d="M${-w*.22},${-L*.3} Q${-w*.28},${-L*.6} ${-w*.08},${-L*.82}" stroke="#fff" stroke-opacity="${n.finish==="chrome"?.9:.55}" stroke-width="${w*.11}" fill="none" stroke-linecap="round"/>`;
     const chrome=n.finish==="chrome"?`<rect x="-40" y="${-L-10}" width="80" height="${L+20}" fill="url(#chromeG)"/>`:"";
     const sel=S.mode==="one"&&S.sel===i;
-    nails+=`<g class="nail" data-i="${i}" tabindex="0" role="button" aria-label="Paint the ${NAMES[i]} nail" transform="rotate(${f.r} ${f.cx} ${f.bot}) translate(${f.cx} ${by})">
+    nails+=`<g class="nail" data-i="${i}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="Paint the ${NAMES[i]} nail" transform="rotate(${f.r} ${f.cx} ${f.bot}) translate(${f.cx} ${by})">
+      <path d="${d}" fill="rgba(70,35,20,.18)" transform="translate(0 2.5)"/>
       <g class="pnt" clip-path="url(#cl${i})"><path d="${d}" fill="${n.color}" fill-opacity="${n.finish==="jelly"?.62:1}"/>${pat?`<rect x="-40" y="${-L-10}" width="80" height="${L+20}" fill="url(#pt${i})"/>`:""}${french}${chrome}${shine}</g>
       <path d="${d}" fill="none" stroke="rgba(40,20,25,.35)" stroke-width="1.4"/>
       <path class="ring" d="${d}" fill="none" stroke="${sel?"#FF6FAE":"transparent"}" stroke-width="${sel?4:10}" ${sel?'stroke-dasharray="5 4"':''}/>
@@ -94,7 +111,7 @@ function render(){
   });
   svg.innerHTML=`<defs>${defs}</defs>${body}${nails}`;
   svg.classList.remove("pop");if(S.pop){void svg.getBoundingClientRect();svg.classList.add("pop");S.pop=false}
-  syncUI();price();
+  syncUI();price();remember();
 }
 
 /* ---------- UI ---------- */
@@ -178,4 +195,10 @@ function demoStep(){const k=DEMO[di%DEMO.length];if(k==="r")surprise();else{cons
 function stopDemo(){if(!demo)return;clearInterval(demo);demo=null;st.classList.remove("demo");tip("Your turn! Tap a nail, or pick a color.")}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){demoStep();demo=setInterval(demoStep,2300);st.classList.add("demo");
   ["pointerdown","keydown"].forEach(ev=>st.addEventListener(ev,stopDemo,true))}
+for(const ev of ["pointerdown","keydown"])st.addEventListener(ev,()=>{engaged=true},true);
+// Only restore settings produced by this studio; never store booking/contact fields.
+try{const saved=JSON.parse(localStorage.getItem(STORAGE));
+  const valid=saved&&SKINS.some(x=>x[1]===saved.skin)&&SHAPES.some(x=>x[0]===saved.shape)&&LENGTHS.some(x=>x[0]===saved.len)&&["one","all"].includes(saved.mode)&&Number.isInteger(saved.sel)&&saved.sel>=0&&saved.sel<5&&Array.isArray(saved.nails)&&saved.nails.length===5&&saved.nails.every(n=>COLORS.some(x=>x[1]===n.color)&&ARTS.some(x=>x[0]===n.art)&&ACCENTS.some(x=>x[1]===n.accent)&&FINISHES.some(x=>x[0]===n.finish)&&typeof n.french==="boolean");
+  if(valid){stopDemo();Object.assign(S,saved);previous=JSON.stringify(S);engaged=true;render();tip("Your saved design is back. Pick up where you left off!")}
+}catch{/* Private browsing or unavailable storage leaves the studio usable. */}
 })();

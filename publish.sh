@@ -11,7 +11,7 @@ rsync -a --delete \
   --exclude '/a/' --exclude '/b/' --exclude '/c/' \
   ../site/ ./
 # Home page = Claire's chosen website (mock-up 1, Bubblegum). Pick page stays at /pick/, scripts at /record/.
-sed -E -e 's#\.\./(img|cartoon|brand|favicon|shots|pick|dad|record)#/\1#g' \
+sed -E -e 's#\.\./(img|cartoon|brand|favicon|shots|pick|dad|record|movie)#/\1#g' \
        -e 's#href="polish\.css"#href="/d/polish.css"#' -e 's#src="studio\.js"#src="/d/studio.js"#' -e 's#src="magic\.js"#src="/d/magic.js"#' \
        d/index.html > index.html
 git add -A

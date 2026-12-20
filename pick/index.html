@@ -93,7 +93,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 10px}
   <section><h2>2. Your logo<small>Two AIs made these: Codex and Gemini.</small></h2><div class="grid four" id="g-logo"></div></section>
   <section><h2>3. Cartoon you<small>Which style looks most like you?</small></h2><div class="grid four" id="g-toon"></div></section>
   <section><h2>4. Cartoon you: outfits<small>Gemini made you six outfits. Heart the ones you like.</small></h2><div class="grid" id="g-outfit"></div></section>
-  <section><h2>Maya's new look<small>Your cousin is the voice of Maya! These are made from her photos. Heart the ones she likes best.</small></h2><div class="grid" id="g-maya"></div></section>
+  <section><h2>Maya's new look<small>Your cousin is the voice of Maya! She picked the red top, and it's in the movie now.</small></h2><div class="grid" id="g-maya"></div></section>
 
   <section><h2>5. The cast of the movie<small>Maya, your dad, and the press-on box.</small></h2><div class="grid" id="g-cast"></div></section>
   <section><h2>6. The movie storyboard<small>"Who did your nails?" About 40 seconds, 5 scenes.</small></h2><div class="grid wide" id="g-movie"></div></section>
@@ -135,7 +135,7 @@ const TOON=[["sticker.png","Comic sticker","contain"],["avatar-round.png","Round
  ["c-claire-lilac-apron.jpg","Movie style, apron",""],["c-claire-green-hoodie-cartoon.jpg","Movie style, hoodie",""]];
 const OUTFIT=[["g-02-claire-3d-outfit2-nail-artist-apron","Nail artist"],["g-01-claire-3d-outfit1-cozy-hoodie","Cozy hoodie"],["g-03-claire-3d-outfit3-school-day","School day"],
  ["g-04-claire-3d-outfit4-holiday-sweater","Holiday sweater"],["g-05-claire-3d-outfit5-summer-casual","Summer"],["g-06-claire-3d-outfit6-winter-formal","Winter dance"]];
-const CAST=[["c-maya","Old Maya (being replaced)"],["c-dad","Your dad (he gets a line!)"],["c-prop","The press-on box"]];
+const CAST=[["c-dad","Your dad (he gets a line!)"],["c-prop","The press-on box"]];
 const MOVIE=[["c-scene-01-plain-nails","1. Plain nails","A dance is coming and Maya's nails are plain."],["c-scene-02-the-text","2. The text","You get her message and grin."],
  ["c-scene-03-the-making","3. The making","One magic brush stroke at a time."],["c-scene-04-the-handoff","4. The handoff","You hand her the box. Dad smiles from the door."],
  ["c-scene-05-the-dance","5. The dance","\"Who did your nails?!\""]];
@@ -206,8 +206,8 @@ $("#g-site").innerHTML=SITE.map(([k,t,d,img])=>card("site-"+t.toLowerCase().repl
 $("#g-logo").innerHTML=LOGO.map(([f,t])=>card("logo-"+f,t,`../brand/${f}.jpg`)).join("");
 $("#g-toon").innerHTML=TOON.map(([f,t,c])=>card("toon-"+f,t,`../cartoon/${f}`,c)).join("");
 $("#g-outfit").innerHTML=OUTFIT.map(([f,t])=>card("outfit-"+f,"Outfit: "+t,`../cartoon/${f}.jpg`,"wide")).join("");
-const MAYA=[["maya-a-red-top.jpg","Red top, the outfit she wore","contain"],["maya-g1-red-top.jpg","Red top, version 2","contain"],["maya-g2-gasp.jpg","The big gasp: \"These are SO cute!\"","contain"],
- ["maya-b-lilac-dress.jpg","Lilac dance dress","contain"],["maya-g3-dance.jpg","Lilac dress, twirling","contain"],["maya-c-cozy.jpg","Cozy sweater","contain"],["maya-d-sticker.png","Sticker with the gift box","contain"]];
+const MAYA=[["maya-a-red-top.jpg","Red top, the outfit she wore (picked ✓)","contain"],["maya-g1-red-top.jpg","Red top, version 2 (picked ✓)","contain"],["maya-g2-gasp.jpg","The big gasp: \"These are SO cute!\" (picked ✓)","contain"],
+ ["maya-b-lilac-dress.jpg","Lilac dance dress","contain"],["maya-g3-dance.jpg","Lilac dress, twirling","contain"],["maya-c-cozy.jpg","Cozy sweater","contain"],["maya-d-sticker.png","Sticker with the gift box (picked ✓)","contain"]];
 $("#g-maya").innerHTML=MAYA.map(([f,t,c])=>card("maya-"+f.split(".")[0],t,`../cartoon/${f}`,c)).join("");
 $("#g-cast").innerHTML=CAST.map(([f,t])=>card("cast-"+f,t,`../cartoon/${f}.jpg`,"wide")).join("");
 $("#g-movie").innerHTML=MOVIE.map(([f,t,d])=>card("movie-"+f,"Scene "+t,`../cartoon/${f}.jpg`,"wide",d)).join("");

@@ -469,7 +469,7 @@ html[data-look=cherry] .pbtn{border-style:dashed}
   <p class="lede">Press play (sound on!). A 40-second cartoon starring Claire, with her family's real voices.</p>
   <div class="screen">
     <video id="film" controls playsinline preload="metadata" poster="/movie/poster.jpg" width="1920" height="1080">
-      <source src="/movie/who-did-your-nails.mp4" type="video/mp4">
+      <source src="/movie/who-did-your-nails-v2.mp4" type="video/mp4">
     </video>
   </div>
   <ul class="cast" aria-label="The cast">
@@ -708,7 +708,7 @@ window.syncClaireSetPills=function(v){const sel=document.getElementById("f-set")
 <script src="/d/magic.js"></script>
 <script>
 /* movie is now a real video (#film); phones get the tall cut */
-(function(){const v=document.getElementById("film");if(!v)return;if(matchMedia("(max-width:640px)").matches){v.poster="/movie/poster-tall.jpg";v.querySelector("source").src="/movie/who-did-your-nails-tall.mp4";v.width=1080;v.height=1920;v.style.aspectRatio="9/16";v.load()}})();
+(function(){const v=document.getElementById("film");if(!v)return;if(matchMedia("(max-width:640px)").matches){v.poster="/movie/poster-tall.jpg";v.querySelector("source").src="/movie/who-did-your-nails-tall-v2.mp4";v.width=1080;v.height=1920;v.style.aspectRatio="9/16";v.load()}})();
 </script>
 </body>
 </html>
